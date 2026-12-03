@@ -75,6 +75,17 @@ Offline support saves the page and its libraries in the browser's cache. The Lin
 
 ## Changelog
 
+### v2.4 — 3D PDF to GLB and GLB Watermark
+- Added **3D PDF to GLB** (PDF tools). Everything runs in your browser; nothing is uploaded.
+  - Finds 3D models inside a PDF automatically (3D and RichMedia areas, attached files, password-free protected PDFs, damaged PDFs) and tells U3D from PRC.
+  - **U3D** is converted to GLB: shapes, normals, vertex colours, materials, transparency, textures, scene layout, units and up direction (Z-up to Y-up, read from the PDF's view).
+  - **PRC** is detected and explained as not yet supported; the original `.prc` can be downloaded.
+  - Never makes a broken file: every GLB is checked before download. Cut-off models, models with only lines or points, and PDFs that need a password stop with a clear message instead. A cut-off model can be saved as an explicitly marked partial GLB.
+  - Shows progress, a 3D preview and a download button. Works on a background thread so the page stays responsive.
+  - Not included yet: line and point sets, animation, several texture layers on one surface (the first is kept; a note says so).
+- Added **GLB Watermark** (Image tools), and the same watermark options inside the converter: a visible text label (front and back, position, style, opacity) and a hidden copyright tag saved in the file info.
+- New file `pdf3d.js` (the engine). `sw.js` now caches it and the 3D preview library; cache version `toolbox-v2.4`. The U3D decoding is a JavaScript port of the open-source U3D reference code (Apache 2.0).
+
 ### v2.3 — QR Code Generator and QR Code and Barcode Reader
 - Added **QR Code Generator** (in the Text tools) with a live preview.
   - **Content types:** URL, Email, Phone, SMS, Zalo / WhatsApp chat, Geo location, Freeform text, Calendar event, Bitcoin, VietQR bank transfer, Wi-Fi access, Digital contact (vCard, with first and last name, company, job title, two phones, email, website, address, and note), and a **Bulk generator** (one item per line, up to 100).

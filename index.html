@@ -267,8 +267,8 @@ dialog [hidden]{display:none!important}
 </dialog>
 <script>
 const $=s=>document.querySelector(s);
-const P={qr:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM20 14v3M14 20h3M20 20v1',link:'M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7',print:'M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v8H6z',file:'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6',image:'M3 3h18v18H3zM8.5 10a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3M21 15l-5-5L5 21',layers:'M12 2l10 5-10 5L2 7zM2 17l10 5 10-5M2 12l10 5 10-5',cut:'M6 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6M6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6M20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12',rot:'M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5',type:'M4 7V4h16v3M9 20h6M12 4v16',scan:'M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10',find:'M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16M21 21l-4.3-4.3',film:'M2 2h20v20H2zM7 2v20M17 2v20M2 12h20M2 7h5M2 17h5M17 17h5M17 7h5',wand:'M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z',play:'M5 3l14 9-14 9z',frame:'M3 3h18v18H3zM8 8h8v8H8z',hash:'M4 9h16M4 15h16M10 3L8 21M16 3l-2 18',min:'M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7',max:'M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7',rep:'M17 1l4 4-4 4M3 11V9a4 4 0 0 1 4-4h14M7 23l-4-4 4-4M21 13v2a4 4 0 0 1-4 4H3',clock:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20M12 6v6l4 2',moon:'M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z',sun:'M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4'};
-const IC={qrgen:'qr',qrread:'scan',shorten:'link',photoprint:'print',compress:'min',resize:'max',convert:'rep',rotate:'rot',img2pdf:'file',pdfmerge:'layers',pdfsplit:'cut',pdfrotate:'rot',bgremove:'wand',pdf2jpg:'image',pdf2text:'type',scanner:'scan',ocr:'find',gifmaker:'play',gifbg:'wand',vid2gif:'film',frame:'frame',wordcount:'hash',case:'type'};
+const P={qr:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM20 14v3M14 20h3M20 20v1',link:'M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7',print:'M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v8H6z',file:'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6',image:'M3 3h18v18H3zM8.5 10a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3M21 15l-5-5L5 21',layers:'M12 2l10 5-10 5L2 7zM2 17l10 5 10-5M2 12l10 5 10-5',cut:'M6 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6M6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6M20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12',rot:'M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5',type:'M4 7V4h16v3M9 20h6M12 4v16',scan:'M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10',find:'M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16M21 21l-4.3-4.3',film:'M2 2h20v20H2zM7 2v20M17 2v20M2 12h20M2 7h5M2 17h5M17 17h5M17 7h5',wand:'M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z',play:'M5 3l14 9-14 9z',frame:'M3 3h18v18H3zM8 8h8v8H8z',hash:'M4 9h16M4 15h16M10 3L8 21M16 3l-2 18',min:'M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7',max:'M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7',rep:'M17 1l4 4-4 4M3 11V9a4 4 0 0 1 4-4h14M7 23l-4-4 4-4M21 13v2a4 4 0 0 1-4 4H3',clock:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20M12 6v6l4 2',moon:'M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z',cube:'M12 2l9 5v10l-9 5-9-5V7zM12 22V12M21 7l-9 5-9-5',stamp:'M5 21h14M6 17h12v-2a2 2 0 0 0-2-2h-2V9a3 3 0 1 0-4 0v4H8a2 2 0 0 0-2 2z',sun:'M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4'};
+const IC={qrgen:'qr',qrread:'scan',shorten:'link',photoprint:'print',compress:'min',resize:'max',convert:'rep',rotate:'rot',img2pdf:'file',pdfmerge:'layers',pdfsplit:'cut',pdfrotate:'rot',bgremove:'wand',pdf2jpg:'image',pdf2text:'type',scanner:'scan',ocr:'find',gifmaker:'play',gifbg:'wand',vid2gif:'film',frame:'frame',wordcount:'hash',case:'type',pdf3d:'cube',glbmark:'stamp'};
 function ico(k){const n=typeof k==='string'?k:(k.soon?'clock':IC[k.id]||'file');return`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${(P[n]||P.file).split('M').filter(Boolean).map(d=>`<path d="M${d}"/>`).join('')}</svg>`}
 
 const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -407,6 +407,8 @@ const TOOLS=[
 {id:'shorten',n:'Link Shortener',e:'🔗',c:'Text',d:'Turn a long link into a short one you can share.',custom:shortUI},
 {id:'qrgen',n:'QR Code Generator',e:'▦',c:'Text',d:'Styled QR codes for links, Wi-Fi, contacts, chats, places, events, Bitcoin and VietQR. Save as PNG, SVG or PDF.',wide:1,custom:qrgenUI},
 {id:'qrread',n:'QR Code and Barcode Reader',e:'▣',c:'Text',d:'Read QR codes and barcodes from a photo, screenshot or your camera.',custom:qrreadUI},
+{id:'pdf3d',n:'3D PDF to GLB',e:'🧊',c:'PDF',d:'Take the 3D model out of a 3D PDF (U3D) and save it as a GLB file, with an optional watermark.',wide:1,custom:pdf3dUI},
+{id:'glbmark',n:'GLB Watermark',e:'🔏',c:'Image',d:'Add a visible label and a hidden copyright tag to a GLB 3D model.',wide:1,custom:glbmarkUI},
 {id:'wordcount',n:'Word Counter',e:'🔢',c:'Text',d:'Count words, characters, sentences.',text:1},
 {id:'case',n:'Case Converter',e:'🔤',c:'Text',d:'UPPER, lower, Title, Sentence.',text:2}
 ];
@@ -436,7 +438,7 @@ $('#n-tools').textContent=TOOLS.filter(t=>!t.soon).length;
 $('#q').oninput=render;
 
 /* hero converter */
-[['→ JPG','convert','jpg'],['→ PNG','convert','png'],['→ WEBP','convert','webp'],['Image → PDF','img2pdf'],['Compress','compress'],['Resize','resize'],['GIF Maker','gifmaker'],['QR code','qrgen'],['Photo print','photoprint'],['Video → GIF','vid2gif'],['Remove background','bgremove'],['PDF → JPG','pdf2jpg'],['OCR','ocr'],['Merge PDF','pdfmerge'],['Split PDF','pdfsplit']].forEach(([l,id,v])=>{const b=document.createElement('button');b.className='chip';b.textContent=l;b.onclick=()=>openTool(id,null,v);$('#chips').appendChild(b)});
+[['→ JPG','convert','jpg'],['→ PNG','convert','png'],['→ WEBP','convert','webp'],['Image → PDF','img2pdf'],['Compress','compress'],['Resize','resize'],['GIF Maker','gifmaker'],['QR code','qrgen'],['Photo print','photoprint'],['Video → GIF','vid2gif'],['Remove background','bgremove'],['PDF → JPG','pdf2jpg'],['OCR','ocr'],['Merge PDF','pdfmerge'],['Split PDF','pdfsplit'],['3D PDF → GLB','pdf3d']].forEach(([l,id,v])=>{const b=document.createElement('button');b.className='chip';b.textContent=l;b.onclick=()=>openTool(id,null,v);$('#chips').appendChild(b)});
 const hp=document.createElement('input');hp.type='file';hp.multiple=true;hp.accept='image/*,application/pdf,video/*';
 function route(fs){fs=[...fs];if(!fs.length)return;const pdfs=fs.filter(f=>f.type===PDF),imgs=fs.filter(f=>f.type.startsWith('image/'));const vids=fs.filter(f=>f.type.startsWith('video/'));if(vids.length&&!pdfs.length&&!imgs.length){openTool('vid2gif',vids);return}
  if(pdfs.length&&!imgs.length)openTool(pdfs.length>1?'pdfmerge':'pdfsplit',pdfs);else if(imgs.length)openTool('convert',imgs);}
@@ -698,6 +700,141 @@ const QT={url:['URL',[['v','Web address','text','https://example.com']],v=>v.v?(
  wifi:['Wi-Fi access',[['ssid','Network name','text'],['pass','Password','text'],['sec','Security','select',['WPA','WEP','nopass']],['hid','Hidden network','checkbox']],v=>{const e=s=>s.replace(/([\\;,:"])/g,'\\$1');return v.ssid?`WIFI:T:${v.sec};S:${e(v.ssid)};${v.sec==='nopass'?'':'P:'+e(v.pass)+';'}${v.hid?'H:true;':''};`:''}],
  vcard:['Digital contact (vCard)',[['fn','First name','text'],['ln','Last name','text'],['org','Company','text'],['job','Job title','text'],['t1','Phone','tel'],['t2','Second phone','tel'],['t2t','Second phone type','select',['Mobile','Work']],['mail','Email','email'],['web','Website','text'],['adr','Address','text'],['note','Note','textarea']],v=>{if(!(v.fn||v.ln))return'';const e=s=>s.replace(/([,;\\])/g,'\\$1').replace(/\n/g,'\\n');return['BEGIN:VCARD','VERSION:3.0',`N:${e(v.ln)};${e(v.fn)};;;`,`FN:${e((v.fn+' '+v.ln).trim())}`,v.org&&'ORG:'+e(v.org),v.job&&'TITLE:'+e(v.job),v.t1&&'TEL;TYPE=CELL:'+phn(v.t1),v.t2&&`TEL;TYPE=${v.t2t==='Work'?'WORK':'CELL'}:`+phn(v.t2),v.mail&&'EMAIL:'+v.mail,v.web&&'URL:'+v.web,v.adr&&'ADR;TYPE=WORK:;;'+e(v.adr)+';;;;',v.note&&'NOTE:'+e(v.note),'END:VCARD'].filter(Boolean).join('\n')}],
  bulk:['Bulk generator',[['v','One item per line (up to 100)','textarea','https://example.com/1']],v=>v.v]};
+/* 3D PDF to GLB + GLB Watermark (engine in pdf3d.js, runs in a Web Worker when possible) */
+const P3LIB=CDN+'pdf-lib/1.17.1/pdf-lib.min.js',MV='https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js';
+let P3W=null,P3N=0;
+async function p3direct(cmd,d,onP){await lib('pdf3d.js');
+ if(cmd==='extract'){await lib(P3LIB);return PDF3D.extractFromPDF(d.bytes,PDFLib,onP)}
+ if(cmd==='convert')return PDF3D.convertU3D(d.bytes,{...d.opts,onProgress:onP});
+ return PDF3D.watermarkGLB(d.bytes,d.opts)}
+function p3call(cmd,d,onP){
+ if(P3W===null){try{P3W=new Worker('pdf3d.js')}catch(e){P3W=false}}
+ if(!P3W)return p3direct(cmd,d,onP);
+ const w=P3W,id=++P3N;
+ return new Promise((ok,no)=>{
+  const done=()=>{w.removeEventListener('message',h);w.removeEventListener('error',er)};
+  const h=e=>{const m=e.data;if(m.id!==id)return;if(m.progress){onP&&onP(m.progress.text,m.progress.f);return}done();m.err?no(Object.assign(new Error(m.err.message),{code:m.err.code})):ok(m.ok)};
+  const er=e=>{e.preventDefault();done();w.terminate();P3W=false;p3direct(cmd,d,onP).then(ok,no)};
+  w.addEventListener('message',h);w.addEventListener('error',er);
+  w.postMessage({id,cmd,pdflib:P3LIB,...d})})}
+function p3stop(){if(P3W){P3W.terminate();P3W=null}}
+function wmHTML(n){const s=(id,l,a,d)=>`<label class="opt"><span>${l}</span><select id="${n}-${id}">${a.map(([v,t])=>`<option value="${v}"${v===d?' selected':''}>${t}</option>`).join('')}</select></label>`;
+ return `<section class="pp-s"><h4><i>${n==='p3'?3:2}</i>Watermark (optional)</h4>
+<label class="pp-ck"><input type="checkbox" id="${n}-vl"><span>Add a visible label next to the model</span></label>
+<div id="${n}-vlo" class="pp-col" hidden><label class="opt"><span>Label text</span><input type="text" id="${n}-vt" maxlength="60" placeholder="© Your name 2026"></label>
+${s('vp','Position',[['below','Below the model'],['above','Above the model'],['center','Across the front']],'below')}
+${s('vs','Style',[['dark','White text on dark'],['light','Dark text on white'],['plain','Text only']],'dark')}
+<label class="opt"><span>Opacity</span><div class="pp-two"><input type="range" id="${n}-vo" min="20" max="100" value="85"><em id="${n}-vov">85%</em></div></label></div>
+<label class="pp-ck"><input type="checkbox" id="${n}-cr"><span>Add a hidden copyright tag inside the file</span></label>
+<label class="opt" id="${n}-cro" hidden><span>Copyright text</span><input type="text" id="${n}-ct" maxlength="200" placeholder="© Your name 2026. All rights reserved."></label>
+<div class="pp-st">The label is a flat sign in the 3D scene, readable from front and back. The copyright tag is saved in the file's info, which Blender, Sketchfab and most 3D tools show. Both are easy to see but can be removed by someone with 3D software.</div></section>`}
+function wmBind(B,n){const g=id=>B.querySelector('#'+n+'-'+id);
+ g('vl').onchange=()=>{g('vlo').hidden=!g('vl').checked;if(g('vl').checked)g('vt').focus()};
+ g('cr').onchange=()=>{g('cro').hidden=!g('cr').checked;if(g('cr').checked)g('ct').focus()};
+ g('vo').oninput=()=>{g('vov').textContent=g('vo').value+'%'};
+ return async()=>{const o={};
+  if(g('cr').checked){const t=g('ct').value.trim();if(!t)throw new Error('Type the copyright text, or untick the copyright tag.');o.copyright=t}
+  if(g('vl').checked){const t=g('vt').value.trim();if(!t)throw new Error('Type the label text, or untick the visible label.');o.label={...await wmLabel(t,g('vs').value),text:t,place:g('vp').value,opacity:+g('vo').value/100}}
+  return o}}
+async function wmLabel(t,st){const f='700 64px "Exo 2",system-ui,sans-serif',m=cv(1,1).getContext('2d');m.font=f;
+ const tw=Math.ceil(m.measureText(t).width),pad=st==='plain'?16:44,w=Math.min(4096,tw+pad*2),h=128,c=cv(w,h),x=c.getContext('2d');
+ if(st!=='plain'){x.fillStyle=st==='dark'?'rgba(14,18,32,.88)':'rgba(255,255,255,.92)';x.beginPath();x.roundRect?x.roundRect(0,0,w,h,28):x.rect(0,0,w,h);x.fill()}
+ x.font=f;x.textAlign='center';x.textBaseline='middle';
+ if(st==='plain'){x.lineWidth=8;x.strokeStyle='rgba(0,0,0,.55)';x.strokeText(t,w/2,h/2+3,w-pad*2)}
+ x.fillStyle=st==='light'?'#12172b':'#fff';x.fillText(t,w/2,h/2+3,w-pad*2);
+ return{png:new Uint8Array(await(await toBlob(c,'image/png')).arrayBuffer()),w,h}}
+async function p3view(box,blob){box.textContent='Loading 3D preview…';
+ try{if(!customElements.get('model-viewer'))await import(MV);box.textContent='';
+  const v=document.createElement('model-viewer');v.setAttribute('camera-controls','');v.setAttribute('touch-action','pan-y');v.setAttribute('shadow-intensity','0.6');v.setAttribute('exposure','1.05');v.setAttribute('environment-image','neutral');v.setAttribute('camera-orbit','35deg 62deg auto');v.setAttribute('alt','3D preview of the converted model');
+  v.style.cssText='width:100%;height:min(60vh,460px);background:var(--card);border-radius:6px';v.src=URL.createObjectURL(blob);urls.push(v.src);box.appendChild(v);
+  const tip=document.createElement('div');tip.className='pp-st';tip.textContent='Drag to turn, pinch or scroll to zoom.';box.appendChild(tip)}
+ catch(e){box.textContent='The 3D preview needs an internet connection the first time. Your GLB file is still ready to download.'}}
+function p3drop(B,id,acc,txt,cb){const d=B.querySelector('#'+id),inp=document.createElement('input');inp.type='file';inp.accept=acc;
+ d.onclick=()=>inp.click();inp.onchange=()=>{if(inp.files[0])cb(inp.files[0]);inp.value=''};
+ d.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();inp.click()}};
+ ['dragover','dragenter'].forEach(ev=>d.addEventListener(ev,e=>{e.preventDefault();d.classList.add('over')}));
+ ['dragleave','drop'].forEach(ev=>d.addEventListener(ev,e=>{e.preventDefault();d.classList.remove('over')}));
+ d.addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(f)cb(f)})}
+function p3res(box,name,blob,lines,notes){box.innerHTML='';const d=document.createElement('div');d.className='r';
+ const s=document.createElement('span');s.textContent=name+' · '+mb(blob.size);const a=document.createElement('a');a.className='btn p';a.textContent='Download GLB';a.href=URL.createObjectURL(blob);urls.push(a.href);a.download=name;
+ d.append(s,a);box.appendChild(d);
+ if(lines){const p=document.createElement('div');p.className='pp-dim';p.innerHTML=lines;box.appendChild(p)}
+ if(notes&&notes.length){const u=document.createElement('ul');u.className='pp-st';u.style.margin='0';u.style.paddingLeft='18px';notes.forEach(n=>{const li=document.createElement('li');li.textContent=n;u.appendChild(li)});box.appendChild(u)}}
+function p3prog(B,n){const bar=B.querySelector('#'+n+'-bar'),st=B.querySelector('#'+n+'-st');
+ return(t,f)=>{st.textContent=t||'';if(f==null){bar.hidden=true;return}bar.hidden=false;bar.value=Math.max(0,Math.min(1,f))}}
+
+function pdf3dUI(B){
+ B.innerHTML=`<div class="pp" id="p3"><div class="pp-col">
+<section class="pp-s"><h4><i>1</i>3D PDF</h4><div class="drop" id="p3-drop" tabindex="0" role="button"><h3>Drop a 3D PDF here</h3><small>or click to choose. A .u3d or .prc file also works.</small></div>
+<progress id="p3-bar" max="1" value="0" hidden style="width:100%;accent-color:var(--acc)"></progress><div class="pp-st" id="p3-st" role="status" aria-live="polite"></div><div class="err" id="p3-er" role="alert"></div>
+<div id="p3-list" class="pp-col" hidden></div></section>
+<section class="pp-s"><h4><i>2</i>Options</h4>
+<label class="opt"><span>Up direction</span><select id="p3-up"><option value="auto">Automatic (from the PDF's view)</option><option value="zup">Z is up (CAD, MATLAB, LaTeX)</option><option value="keep">Keep as is</option></select></label>
+<label class="pp-ck"><input type="checkbox" id="p3-ds"><span>Show both sides of every surface</span></label>
+<div class="pp-st">Use "both sides" if parts look see-through or missing in the preview.</div></section>
+${wmHTML('p3')}
+<section class="pp-s"><h4><i>4</i>Convert</h4><div class="row"><button class="btn p" id="p3-go" disabled>Convert to GLB</button></div><div id="p3-out" class="pp-col"></div></section>
+</div><aside class="pp-pv"><div class="pp-cvwrap" id="p3-pv" style="min-height:220px;color:var(--mute);text-align:center">Your 3D preview appears here after converting.</div></aside></div>`;
+ const g=id=>B.querySelector('#p3-'+id),prog=p3prog(B,'p3'),wm=wmBind(B,'p3');
+ let src=null,found=null,pick=-1,job=0;
+ const setErr=t=>{g('er').textContent=t||''};
+ async function load(f){p3stop();const my=++job;src=f;found=null;pick=-1;setErr('');g('list').hidden=true;g('list').innerHTML='';g('out').innerHTML='';g('go').disabled=true;
+  g('drop').querySelector('h3').textContent=f.name;g('drop').querySelector('small').textContent=mb(f.size)+' · click to choose another file';
+  prog('Opening the file…',0);
+  try{const bytes=new Uint8Array(await f.arrayBuffer());const r=await p3call('extract',{bytes},(t,x)=>{if(my===job)prog(t,x)});if(my!==job)return;found=r;show()}
+  catch(e){if(my!==job)return;prog('',null);setErr(e.message||'This file could not be read.')}}
+ function show(){const ms=found.models;prog('',null);
+  if(!ms.length){setErr(found.encrypted?'No 3D model was found in this protected PDF.':found.annotations?'This PDF has a 3D area, but its model data could not be found. The file may be damaged.':'No 3D model was found in this PDF. 3D PDFs show a rotatable model when opened in Adobe Acrobat; ordinary PDFs with pictures of 3D objects have no model inside.');return}
+  const L=g('list');L.hidden=false;L.innerHTML='';
+  const h=document.createElement('div');h.className='pp-info';h.innerHTML=`Found <b>${ms.length}</b> 3D model${ms.length>1?'s':''}${found.encrypted?' (protected PDF, opened without a password)':''}${found.damaged?'. The PDF is damaged, so models were recovered byte by byte':''}.`;L.appendChild(h);
+  ms.forEach((m,i)=>{const row=document.createElement('label');row.className='pp-ck';row.style.alignItems='flex-start';
+   const ok=m.kind==='U3D'&&m.bytes;const rb=document.createElement('input');rb.type='radio';rb.name='p3m';rb.disabled=!ok;rb.onchange=()=>{pick=i;g('go').disabled=false;g('out').innerHTML=''};
+   const t=document.createElement('span');const where=[m.page?'page '+m.page:'',m.label?'"'+m.label+'"':''].filter(Boolean).join(' · ');
+   t.innerHTML=`<b>Model ${i+1}</b> <span class="tag">${m.kind}</span>${m.bytes?' <span class="tag">'+mb(m.bytes.length)+'</span>':''}<br><small style="color:var(--mute)"></small>`;
+   const sm=t.querySelector('small');
+   if(m.error)sm.textContent=(where?where+' · ':'')+m.error;
+   else if(m.kind==='PRC'){sm.textContent=(where?where+' · ':'')+'PRC models cannot be converted to GLB yet. You can download the original PRC file and open it in a CAD tool that reads PRC.';
+    const b=document.createElement('button');b.className='btn';b.textContent='Download .prc';b.style.marginTop='6px';b.onclick=e=>{e.preventDefault();const u=URL.createObjectURL(new Blob([m.bytes],{type:'model/prc'}));urls.push(u);const a=document.createElement('a');a.href=u;a.download=base(src.name)+(ms.length>1?'-model'+(i+1):'')+'.prc';a.click()};t.appendChild(document.createElement('br'));t.appendChild(b)}
+   else sm.textContent=(where||'Embedded model')+(m.partial?' · data is cut off':'');
+   row.append(rb,t);L.appendChild(row);
+   if(ok&&pick<0){pick=i;rb.checked=true;g('go').disabled=false}});
+  if(pick<0)setErr(ms.some(m=>m.kind==='PRC')?'This PDF only has PRC models. Converting PRC to GLB is not supported yet, but you can download the PRC file above.':'None of the models could be read.')}
+ async function convert(allowPartial){const m=found&&found.models[pick];if(!m)return;setErr('');g('out').innerHTML='';
+  let wo;try{wo=await wm()}catch(e){setErr(e.message);return}
+  const my=++job,btn=g('go');btn.disabled=true;btn.textContent='Converting…';prog('Reading the 3D model…',0);
+  try{const r=await p3call('convert',{bytes:m.bytes,opts:{orientation:g('up').value,doubleSided:g('ds').checked,allowPartial:!!allowPartial,partialSource:!!m.partial,...wo}},(t,x)=>{if(my===job)prog(t,x)});
+   if(my!==job)return;prog('',null);
+   const name=base(src.name)+(found.models.length>1?'-model'+(pick+1):'')+(allowPartial?'-partial':'')+'.glb',blob=new Blob([r.glb],{type:'model/gltf-binary'});
+   const s=r.stats,up={z:'Z',y:'Y','-z':'-Z','-y':'-Y',x:'X','-x':'-X'}[r.up]||r.up;
+   const notes=(allowPartial?['This is a partial model: the PDF does not hold all of it.']:[]).concat(r.notes,wo.label?['Visible label added: "'+wo.label.text+'".']:[],wo.copyright?['Copyright tag saved in the file info.']:[]);
+   p3res(g('out'),name,blob,`<b>${s.triangles.toLocaleString()}</b> triangles · <b>${s.meshes}</b> part${s.meshes>1?'s':''} · <b>${s.materials}</b> material${s.materials>1?'s':''}${s.textures?' · <b>'+s.textures+'</b> texture'+(s.textures>1?'s':''):''} · up axis ${r.upSrc==='keep'?'kept':up+' turned to Y'} · checked and valid`,notes);
+   p3view(g('pv'),blob)}
+  catch(e){if(my!==job)return;prog('',null);setErr(e.message||'The conversion failed.');
+   if(e.code==='incomplete'){const b=document.createElement('button');b.className='btn';b.textContent='Make a partial GLB anyway';b.onclick=()=>convert(true);g('out').appendChild(b)}}
+  btn.disabled=false;btn.textContent='Convert to GLB'}
+ p3drop(B,'p3-drop','application/pdf,.pdf,.u3d,.prc','',load);
+ g('go').onclick=()=>convert(false);window.runCur=()=>{if(!g('go').disabled)convert(false)}}
+
+function glbmarkUI(B){
+ B.innerHTML=`<div class="pp" id="gw"><div class="pp-col">
+<section class="pp-s"><h4><i>1</i>GLB model</h4><div class="drop" id="gw-drop" tabindex="0" role="button"><h3>Drop a .glb file here</h3><small>or click to choose</small></div>
+<progress id="gw-bar" max="1" value="0" hidden style="width:100%"></progress><div class="pp-st" id="gw-st" role="status"></div><div class="err" id="gw-er" role="alert"></div></section>
+${wmHTML('gw')}
+<section class="pp-s"><h4><i>3</i>Save</h4><div class="row"><button class="btn p" id="gw-go" disabled>Add watermark</button></div><div id="gw-out" class="pp-col"></div></section>
+</div><aside class="pp-pv"><div class="pp-cvwrap" id="gw-pv" style="min-height:220px;color:var(--mute);text-align:center">Your 3D preview appears here.</div></aside></div>`;
+ const g=id=>B.querySelector('#gw-'+id),prog=p3prog(B,'gw'),wm=wmBind(B,'gw');let src=null;
+ B.querySelector('#gw-vl').checked=true;g('vlo').hidden=false;
+ p3drop(B,'gw-drop','.glb,model/gltf-binary',0,f=>{src=f;g('er').textContent='';g('out').innerHTML='';g('go').disabled=false;g('drop').querySelector('h3').textContent=f.name;g('drop').querySelector('small').textContent=mb(f.size)+' · click to choose another file';p3view(g('pv'),f)});
+ const go=async()=>{if(!src)return;g('er').textContent='';g('out').innerHTML='';let wo;try{wo=await wm()}catch(e){g('er').textContent=e.message;return}
+  if(!wo.label&&!wo.copyright){g('er').textContent='Choose a visible label, a copyright tag, or both.';return}
+  const b=g('go');b.disabled=true;b.textContent='Working…';prog('Adding the watermark…',null);
+  try{const r=await p3call('watermark',{bytes:new Uint8Array(await src.arrayBuffer()),opts:wo});prog('',null);
+   const blob=new Blob([r.glb],{type:'model/gltf-binary'}),name=base(src.name)+'-watermarked.glb';
+   p3res(g('out'),name,blob,'Checked and valid.',r.notes.concat(wo.label?['Visible label: "'+wo.label.text+'".']:[],wo.copyright?['Copyright tag saved in the file info.']:[]));p3view(g('pv'),blob)}
+  catch(e){prog('',null);g('er').textContent=e.message||'Could not add the watermark.'}
+  b.disabled=false;b.textContent='Add watermark'};
+ g('go').onclick=go;window.runCur=go}
+
 function qrgenUI(B){
  const sel=(id,l,a,d)=>`<label class="opt"><span>${l}</span><select id="qg-${id}">${a.map(x=>`<option${x===d?' selected':''}>${x}</option>`).join('')}</select></label>`,rng=(id,l,mn,mx,v)=>`<label class="opt"><span>${l}</span><div class="pp-two"><input type="range" id="qg-${id}" min="${mn}" max="${mx}" value="${v}"><em id="qg-${id}v"></em></div></label>`,col=(id,l,v)=>`<label class="opt"><span>${l}</span><input type="color" id="qg-${id}" value="${v}"></label>`,chk=(id,l,c)=>`<label class="pp-ck"><input type="checkbox" id="qg-${id}"${c?' checked':''}><span>${l}</span></label>`;
  B.innerHTML=`<div class="pp" id="qg"><div class="pp-col">
