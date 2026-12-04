@@ -43,7 +43,7 @@ Offline support saves the page and its libraries in the browser's cache. The Lin
 
 | Category | Tools |
 |----------|-------|
-| Image | Image Compressor, Image Resizer, Image Converter (PNG/JPG/WEBP), Image Rotator and Flipper, Image to PDF, Background Remover, GIF Maker, GIF Remove Background, Video to GIF, Photo Frame Maker, Photo Print Sheet |
+| Image | Image Compressor, Image Resizer, Image Converter (PNG/JPG/WEBP), Image Rotator and Flipper, Image to PDF, Background Remover, GIF Maker, GIF Remove Background, Video to GIF, Photo Frame Maker, Photo Print Sheet, Screenshot Stitcher |
 | PDF | PDF Merger, PDF Splitter / Page Extractor, PDF Page Rotator, PDF to JPG/PNG, PDF to Text, PDF Scanner |
 | Text | Word Counter, Case Converter, OCR (image or scanned PDF to text), Link Shortener, QR Code Generator, QR Code and Barcode Reader |
 
@@ -74,6 +74,16 @@ Offline support saves the page and its libraries in the browser's cache. The Lin
 - Design: Retro-Futurism style (neon cyan, hot pink, and purple on deep indigo), chosen with the ui-ux-pro-max design skill. Fonts are Orbitron (headings) and Exo 2 (body), loaded from Google Fonts. Icons are inline SVG, so no icon library is needed.
 
 ## Changelog
+
+### v2.5 — Screenshot Stitcher and a long-image option for PDF to JPG
+- Added **Screenshot Stitcher** (in the Image tools). Take several screenshots while scrolling a page (for example a long Google Form), add them here in order, and get one long, full-page image.
+  - **Auto matching:** it finds where each screenshot overlaps the next, so you do not have to line them up. It also works with JPG screenshots.
+  - **Remove fixed header / footer (px):** cut a sticky bar that appears on every screenshot, so it does not repeat in the result.
+  - **Simple joining:** for screenshots that do not overlap.
+  - If it cannot find an overlap (for example, a mostly blank area), it estimates it from the other joins and says so. A little repeated area is possible, but no content is dropped.
+  - Very long results are split into several images of up to 30,000 px each, because browsers cannot make bigger images.
+- **PDF to JPG/PNG** has a new **Output** choice: *one long image* puts all pages of the PDF in a single tall image. Handy for a web page saved with Print > Save as PDF.
+- Added a Stitch screenshots chip to the top card. Bumped the offline cache to v2.5. No other tools were changed.
 
 ### v2.4 — 3D PDF to GLB and GLB Watermark
 - Added **3D PDF to GLB** (PDF tools). Everything runs in your browser; nothing is uploaded.
