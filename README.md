@@ -45,7 +45,7 @@ Offline support saves the page and its libraries in the browser's cache. The Lin
 |----------|-------|
 | Image | Image Compressor, Image Resizer, Image Converter (PNG/JPG/WEBP), Image Rotator and Flipper, Image to PDF, Background Remover, GIF Maker, GIF Remove Background, Video to GIF, Photo Frame Maker, Photo Print Sheet, Screenshot Stitcher |
 | PDF | PDF Merger, PDF Splitter / Page Extractor, PDF Page Rotator, PDF to JPG/PNG, PDF to Text, PDF Scanner |
-| Text | Word Counter, Case Converter, OCR (image or scanned PDF to text), Link Shortener, QR Code Generator, QR Code and Barcode Reader |
+| Text | Word Counter, Case Converter, OCR (image or scanned PDF to text), Link Shortener, QR Code Generator, QR Code and Barcode Reader, Random Picker / Wheel Spinner, Pomodoro Timer and Focus Stopwatch |
 
 ### Planned (shown as "soon" on the site)
 
@@ -74,6 +74,21 @@ Offline support saves the page and its libraries in the browser's cache. The Lin
 - Design: Retro-Futurism style (neon cyan, hot pink, and purple on deep indigo), chosen with the ui-ux-pro-max design skill. Fonts are Orbitron (headings) and Exo 2 (body), loaded from Google Fonts. Icons are inline SVG, so no icon library is needed.
 
 ## Changelog
+
+### v2.6 — Random Picker / Wheel Spinner and Pomodoro Timer and Focus Stopwatch
+- Added **Random Picker / Wheel Spinner** (in the Text tools).
+  - Type your options, one per line, and spin a colorful wheel. The winner is chosen fairly by the browser's secure random generator first, and the wheel is then spun to land on it, so the animation always matches the result.
+  - Options: remove the winner after each spin, a spin time of 2 to 10 seconds, and tick and win sounds. Add a line twice to give it better odds. Up to 100 options.
+  - **Pick without the wheel:** pick 1 or more random winners from the list (no repeats) with a Copy button.
+  - **Shuffle order** mixes the list. Your options are saved in this browser, and a history shows the last spins.
+  - People who set "reduce motion" get the result instantly, without the spin.
+- Added **Pomodoro Timer and Focus Stopwatch** (in the Text tools).
+  - **Pomodoro:** Focus, Short break, and Long break, with a progress ring. You choose the minutes and how many focus sessions come before a long break. Options: start the next session automatically, a sound when time is up, and keep the screen on.
+  - A short message, a sound, and a phone vibration when a session ends. A browser notification appears if you allow it.
+  - **Today's log** counts finished focus sessions and focused minutes. An optional "Working on" note.
+  - **Stopwatch** with Start/Stop, Lap, Reset, a lap list with Copy, and Add to focus log.
+  - Timers keep running when you close the tool window. The header shows a small timer button that opens it again, and the browser tab title shows the time left. Time is measured by the clock, so it stays accurate in a background tab.
+- Added Wheel spinner and Pomodoro timer chips to the top card. Bumped the offline cache to v2.6. No other tools were changed.
 
 ### v2.5 — Screenshot Stitcher and a long-image option for PDF to JPG
 - Added **Screenshot Stitcher** (in the Image tools). Take several screenshots while scrolling a page (for example a long Google Form), add them here in order, and get one long, full-page image.
