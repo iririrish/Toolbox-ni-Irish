@@ -206,12 +206,22 @@ dialog [hidden]{display:none!important}
 #qg input[type=text],#qg textarea{padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);width:100%;min-height:44px}
 #qg input[type=color]{height:44px;padding:2px;width:100%}
 .opt textarea{min-height:80px}
+
+/* ===== v2.6 Wheel and timer ===== */
+#tbadge[hidden]{display:none!important}#tbadge{font-variant-numeric:tabular-nums}
+.pm-clock{position:relative;display:grid;place-items:center;margin:14px 0}.pm-clock svg{max-width:100%}
+.pm-time{font:700 56px/1 Orbitron,system-ui,sans-serif;font-variant-numeric:tabular-nums;text-align:center;letter-spacing:.02em}
+.pm-clock .pm-time{position:absolute;top:50%;transform:translateY(-62%)}.pm-lab{position:absolute;top:50%;transform:translateY(34px);font-size:14px;color:var(--mute)}
+#wh textarea{width:100%;min-height:190px}
+#wh-cv{background:transparent!important;box-shadow:none!important}
+#pm-a .pp-s{margin-top:12px}
 </style>
 </head>
 <body>
 <header><div class="wrap nav">
   <a class="logo" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8V5a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v3"/><path d="M3 8h18v12H3z"/><path d="M3 13h18M10 13v2h4v-2"/></svg><span>Toolbox <b>ni Irish</b></span></a>
   <a class="l" href="#tools">Tools</a><a class="l" href="#recent">Recent</a><a class="l" href="#favs">Favorites</a>
+  <button class="btn" id="tbadge" hidden aria-label="Open the running timer"></button>
   <button class="btn" id="theme" aria-label="Toggle dark mode"></button>
   <button class="btn" id="inst">Install app</button><button class="btn p" id="kb" title="Keyboard shortcuts">Shortcuts</button>
 </div></header>
@@ -267,8 +277,8 @@ dialog [hidden]{display:none!important}
 </dialog>
 <script>
 const $=s=>document.querySelector(s);
-const P={join:'M12 2v6M9 5l3 3 3-3M12 22v-6M9 19l3-3 3 3M4 12h16',qr:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM20 14v3M14 20h3M20 20v1',link:'M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7',print:'M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v8H6z',file:'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6',image:'M3 3h18v18H3zM8.5 10a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3M21 15l-5-5L5 21',layers:'M12 2l10 5-10 5L2 7zM2 17l10 5 10-5M2 12l10 5 10-5',cut:'M6 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6M6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6M20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12',rot:'M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5',type:'M4 7V4h16v3M9 20h6M12 4v16',scan:'M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10',find:'M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16M21 21l-4.3-4.3',film:'M2 2h20v20H2zM7 2v20M17 2v20M2 12h20M2 7h5M2 17h5M17 17h5M17 7h5',wand:'M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z',play:'M5 3l14 9-14 9z',frame:'M3 3h18v18H3zM8 8h8v8H8z',hash:'M4 9h16M4 15h16M10 3L8 21M16 3l-2 18',min:'M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7',max:'M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7',rep:'M17 1l4 4-4 4M3 11V9a4 4 0 0 1 4-4h14M7 23l-4-4 4-4M21 13v2a4 4 0 0 1-4 4H3',clock:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20M12 6v6l4 2',moon:'M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z',cube:'M12 2l9 5v10l-9 5-9-5V7zM12 22V12M21 7l-9 5-9-5',stamp:'M5 21h14M6 17h12v-2a2 2 0 0 0-2-2h-2V9a3 3 0 1 0-4 0v4H8a2 2 0 0 0-2 2z',sun:'M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4'};
-const IC={stitch:'join',qrgen:'qr',qrread:'scan',shorten:'link',photoprint:'print',compress:'min',resize:'max',convert:'rep',rotate:'rot',img2pdf:'file',pdfmerge:'layers',pdfsplit:'cut',pdfrotate:'rot',bgremove:'wand',pdf2jpg:'image',pdf2text:'type',scanner:'scan',ocr:'find',gifmaker:'play',gifbg:'wand',vid2gif:'film',frame:'frame',wordcount:'hash',case:'type',pdf3d:'cube',glbmark:'stamp'};
+const P={wheel:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20M12 12V2M12 12l8.7 5M12 12l-8.7 5',timer:'M10 2h4M12 14l3-3M12 22a8 8 0 1 0 0-16 8 8 0 0 0 0 16',join:'M12 2v6M9 5l3 3 3-3M12 22v-6M9 19l3-3 3 3M4 12h16',qr:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM20 14v3M14 20h3M20 20v1',link:'M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7',print:'M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v8H6z',file:'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6',image:'M3 3h18v18H3zM8.5 10a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3M21 15l-5-5L5 21',layers:'M12 2l10 5-10 5L2 7zM2 17l10 5 10-5M2 12l10 5 10-5',cut:'M6 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6M6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6M20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12',rot:'M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5',type:'M4 7V4h16v3M9 20h6M12 4v16',scan:'M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10',find:'M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16M21 21l-4.3-4.3',film:'M2 2h20v20H2zM7 2v20M17 2v20M2 12h20M2 7h5M2 17h5M17 17h5M17 7h5',wand:'M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z',play:'M5 3l14 9-14 9z',frame:'M3 3h18v18H3zM8 8h8v8H8z',hash:'M4 9h16M4 15h16M10 3L8 21M16 3l-2 18',min:'M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7',max:'M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7',rep:'M17 1l4 4-4 4M3 11V9a4 4 0 0 1 4-4h14M7 23l-4-4 4-4M21 13v2a4 4 0 0 1-4 4H3',clock:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20M12 6v6l4 2',moon:'M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z',cube:'M12 2l9 5v10l-9 5-9-5V7zM12 22V12M21 7l-9 5-9-5',stamp:'M5 21h14M6 17h12v-2a2 2 0 0 0-2-2h-2V9a3 3 0 1 0-4 0v4H8a2 2 0 0 0-2 2z',sun:'M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4'};
+const IC={wheel:'wheel',pomodoro:'timer',stitch:'join',qrgen:'qr',qrread:'scan',shorten:'link',photoprint:'print',compress:'min',resize:'max',convert:'rep',rotate:'rot',img2pdf:'file',pdfmerge:'layers',pdfsplit:'cut',pdfrotate:'rot',bgremove:'wand',pdf2jpg:'image',pdf2text:'type',scanner:'scan',ocr:'find',gifmaker:'play',gifbg:'wand',vid2gif:'film',frame:'frame',wordcount:'hash',case:'type',pdf3d:'cube',glbmark:'stamp'};
 function ico(k){const n=typeof k==='string'?k:(k.soon?'clock':IC[k.id]||'file');return`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${(P[n]||P.file).split('M').filter(Boolean).map(d=>`<path d="M${d}"/>`).join('')}</svg>`}
 
 const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -437,6 +447,8 @@ const TOOLS=[
 {id:'qrread',n:'QR Code and Barcode Reader',e:'▣',c:'Text',d:'Read QR codes and barcodes from a photo, screenshot or your camera.',custom:qrreadUI},
 {id:'pdf3d',n:'3D PDF to GLB',e:'🧊',c:'PDF',d:'Take the 3D model out of a 3D PDF (U3D) and save it as a GLB file, with an optional watermark.',wide:1,custom:pdf3dUI},
 {id:'glbmark',n:'GLB Watermark',e:'🔏',c:'Image',d:'Add a visible label and a hidden copyright tag to a GLB 3D model.',wide:1,custom:glbmarkUI},
+{id:'wheel',n:'Random Picker / Wheel Spinner',e:'🎡',c:'Text',d:'Spin a wheel, pick random winners, or shuffle a list. Fair and private.',wide:1,custom:wheelUI},
+{id:'pomodoro',n:'Pomodoro Timer and Focus Stopwatch',e:'⏱',c:'Text',d:'Focus and break timer with a session log, plus a stopwatch with laps.',custom:pomoUI},
 {id:'wordcount',n:'Word Counter',e:'🔢',c:'Text',d:'Count words, characters, sentences.',text:1},
 {id:'case',n:'Case Converter',e:'🔤',c:'Text',d:'UPPER, lower, Title, Sentence.',text:2}
 ];
@@ -466,7 +478,7 @@ $('#n-tools').textContent=TOOLS.filter(t=>!t.soon).length;
 $('#q').oninput=render;
 
 /* hero converter */
-[['→ JPG','convert','jpg'],['→ PNG','convert','png'],['→ WEBP','convert','webp'],['Image → PDF','img2pdf'],['Compress','compress'],['Resize','resize'],['GIF Maker','gifmaker'],['QR code','qrgen'],['Stitch screenshots','stitch'],['Photo print','photoprint'],['Video → GIF','vid2gif'],['Remove background','bgremove'],['PDF → JPG','pdf2jpg'],['OCR','ocr'],['Merge PDF','pdfmerge'],['Split PDF','pdfsplit'],['3D PDF → GLB','pdf3d']].forEach(([l,id,v])=>{const b=document.createElement('button');b.className='chip';b.textContent=l;b.onclick=()=>openTool(id,null,v);$('#chips').appendChild(b)});
+[['→ JPG','convert','jpg'],['→ PNG','convert','png'],['→ WEBP','convert','webp'],['Image → PDF','img2pdf'],['Compress','compress'],['Resize','resize'],['GIF Maker','gifmaker'],['QR code','qrgen'],['Stitch screenshots','stitch'],['Wheel spinner','wheel'],['Pomodoro timer','pomodoro'],['Photo print','photoprint'],['Video → GIF','vid2gif'],['Remove background','bgremove'],['PDF → JPG','pdf2jpg'],['OCR','ocr'],['Merge PDF','pdfmerge'],['Split PDF','pdfsplit'],['3D PDF → GLB','pdf3d']].forEach(([l,id,v])=>{const b=document.createElement('button');b.className='chip';b.textContent=l;b.onclick=()=>openTool(id,null,v);$('#chips').appendChild(b)});
 const hp=document.createElement('input');hp.type='file';hp.multiple=true;hp.accept='image/*,application/pdf,video/*';
 function route(fs){fs=[...fs];if(!fs.length)return;const pdfs=fs.filter(f=>f.type===PDF),imgs=fs.filter(f=>f.type.startsWith('image/'));const vids=fs.filter(f=>f.type.startsWith('video/'));if(vids.length&&!pdfs.length&&!imgs.length){openTool('vid2gif',vids);return}
  if(pdfs.length&&!imgs.length)openTool(pdfs.length>1?'pdfmerge':'pdfsplit',pdfs);else if(imgs.length)openTool('convert',imgs);}
@@ -943,6 +955,89 @@ function qrreadUI(B){
  g('stop').onclick=()=>{stop();g('st').textContent='Camera stopped.'};
  g('cam').onclick=async()=>{try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});const v=g('vid');v.srcObject=stream;v.hidden=false;await v.play();g('stop').hidden=false;g('cam').hidden=true;g('st').textContent='Point the camera at a code.';const c=cv(1,1),x=c.getContext('2d',{willReadFrequently:true});timer=setInterval(async()=>{if(!v.videoWidth)return;const k=Math.min(1,800/v.videoWidth);c.width=Math.round(v.videoWidth*k);c.height=Math.round(v.videoHeight*k);x.drawImage(v,0,0,c.width,c.height);if(await scan(c))g('st').textContent='Found a code. Keep scanning or stop the camera.'},250)}catch(e){stop();g('st').textContent='Could not start the camera. Allow camera access in your browser, or choose a photo instead.'}}}
 
+const WCOL=['#00f0ff','#ff2d8a','#ffd45a','#7c5cff','#3dffb8','#ff8a3d','#4da3ff','#ff6fb5','#b6ff4d','#c77dff'];
+const rndInt=n=>{const a=new Uint32Array(1),lim=Math.floor(4294967296/n)*n;let x;do{crypto.getRandomValues(a);x=a[0]}while(x>=lim);return x%n};
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rndInt(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+let _ac=null;const beep=(f,d=.12,v=.15,t='sine',at=0)=>{try{_ac=_ac||new(window.AudioContext||window.webkitAudioContext)();const o=_ac.createOscillator(),g=_ac.createGain(),s=_ac.currentTime+at;o.type=t;o.frequency.value=f;g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.0001,s+d);o.connect(g);g.connect(_ac.destination);o.start(s);o.stop(s+d)}catch(e){}};
+const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+function wheelUI(B){
+ B.innerHTML=`<div class="pp" id="wh"><div class="pp-col">
+<section class="pp-s"><h4><i>1</i>Your options</h4><textarea id="wh-t" rows="9" aria-label="Options, one per line" placeholder="One option per line"></textarea><div class="pp-dim" id="wh-n"></div><div class="row"><button class="btn" id="wh-shuf">Shuffle order</button><button class="btn" id="wh-clr">Clear</button></div></section>
+<section class="pp-s"><h4><i>2</i>Settings</h4><label class="pp-ck"><input type="checkbox" id="wh-rm"><span>Remove the winner after each spin</span></label><label class="pp-ck"><input type="checkbox" id="wh-snd" checked><span>Tick and win sounds</span></label><label class="opt"><span>Spin time</span><div class="pp-two"><input type="range" id="wh-d" min="2" max="10" value="5"><em id="wh-dv"></em></div></label><div class="pp-dim">Add a line twice to give it better odds.</div></section>
+<section class="pp-s"><h4><i>3</i>Pick without the wheel</h4><label class="opt"><span>How many</span><input type="number" id="wh-k" min="1" value="1"></label><div class="row"><button class="btn" id="wh-pick">Pick random</button></div><div class="res" id="wh-pr"></div></section>
+</div><aside class="pp-pv"><div class="pp-cvwrap"><canvas id="wh-cv" width="560" height="560" role="img" aria-label="Spinning wheel" style="max-width:100%;height:auto;cursor:pointer"></canvas></div><div class="row" style="justify-content:center"><button class="btn p" id="wh-go">Spin the wheel</button></div><div class="pp-info" id="wh-res" role="status" aria-live="polite"></div><div class="res" id="wh-hist"></div></aside></div>`;
+ const root=B.querySelector('#wh'),g=id=>root.querySelector('#wh-'+id),cvs=g('cv'),x=cvs.getContext('2d'),S=560,TAU=Math.PI*2,hist=[];
+ let rot=0,spinning=false,raf=0;
+ const items=()=>g('t').value.split('\n').map(s=>s.trim()).filter(Boolean).slice(0,100);
+ const lum=h=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));return(.299*c[0]+.587*c[1]+.114*c[2])/255};
+ function draw(){const it=items(),n=it.length,cx=S/2,r=S/2-26;x.clearRect(0,0,S,S);
+  if(!n){x.fillStyle='#8884';x.beginPath();x.arc(cx,cx,r,0,TAU);x.fill();x.fillStyle='#fff';x.font='700 24px system-ui,sans-serif';x.textAlign='center';x.fillText('Add options to start',cx,cx+8);return}
+  const seg=TAU/n;x.save();x.translate(cx,cx);x.rotate(rot-Math.PI/2);
+  for(let i=0;i<n;i++){const c=WCOL[i%WCOL.length];x.beginPath();x.moveTo(0,0);x.arc(0,0,r,i*seg,(i+1)*seg);x.closePath();x.fillStyle=n>1&&i===n-1&&n%WCOL.length===1?'#ffffff':c;x.fill();x.strokeStyle='#0e1220';x.lineWidth=n>40?1:3;x.stroke()}
+  if(n<=60)for(let i=0;i<n;i++){const c=n>1&&i===n-1&&n%WCOL.length===1?'#ffffff':WCOL[i%WCOL.length];x.save();x.rotate((i+.5)*seg);x.fillStyle=lum(c)>.55?'#0e1220':'#ffffff';let fs=Math.max(11,Math.min(30,Math.floor(r*seg*.62)));x.font=`700 ${fs}px system-ui,sans-serif`;x.textAlign='right';x.textBaseline='middle';let t=it[i];const maxW=r-64;while(x.measureText(t).width>maxW&&t.length>3)t=t.slice(0,-2);if(t!==it[i])t=t.trimEnd()+'…';x.fillText(t,r-18,0);x.restore()}
+  x.restore();x.beginPath();x.arc(cx,cx,34,0,TAU);x.fillStyle='#0e1220';x.fill();x.strokeStyle='#00f0ff';x.lineWidth=4;x.stroke();x.fillStyle='#fff';x.font='700 15px system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('SPIN',cx,cx+1);
+  x.beginPath();x.moveTo(cx-18,2);x.lineTo(cx+18,2);x.lineTo(cx,44);x.closePath();x.fillStyle='#ff2d8a';x.fill();x.strokeStyle='#fff';x.lineWidth=3;x.stroke()}
+ const upd=()=>{const n=items().length;g('n').textContent=n?`${n} option${n===1?'':'s'}${g('t').value.split('\n').filter(s=>s.trim()).length>100?' (only the first 100 are used)':''}`:'No options yet.';g('dv').textContent=g('d').value+'s';ls.set('wheelItems',g('t').value);draw()};
+ const show=(w,html)=>{g('res').innerHTML=html};
+ function finish(w,name){spinning=false;g('go').disabled=false;show(w,`Winner: <b>${xe(name)}</b>`);if(g('snd').checked){beep(660,.15,.18,'triangle');beep(880,.15,.18,'triangle',.14);beep(1320,.3,.18,'triangle',.28)}
+  hist.unshift(name);g('hist').replaceChildren(...hist.slice(0,8).map((h,i)=>{const d=document.createElement('div');d.className='r';d.textContent=(i?'':'Latest: ')+h;return d}));
+  if(g('rm').checked){const L=g('t').value.split('\n');let k=0,idx=-1;for(let i=0;i<L.length;i++){if(L[i].trim()){if(k===w){idx=i;break}k++}}if(idx>=0){L.splice(idx,1);g('t').value=L.join('\n')}upd()}}
+ function spin(){if(spinning)return;const it=items(),n=it.length;if(n<2){show(0,'Add at least 2 options to spin.');return}
+  const w=rndInt(n),f=.1+Math.random()*.8,seg=TAU/n,tgt=-(w+f)*seg,base=((tgt-rot)%TAU+TAU)%TAU,dur=(+g('d').value)*1000,turns=4+Math.round(+g('d').value*.8),fin=rot+base+TAU*turns,start=rot;spinning=true;g('go').disabled=true;show(w,'Spinning…');
+  if(reduced()){rot=fin;draw();finish(w,it[w]);return}
+  const t0=performance.now();let lastI=-1;const step=now=>{const t=Math.min(1,(now-t0)/dur),p=1-Math.pow(1-t,4);rot=start+(fin-start)*p;const ci=Math.floor((((-rot)%TAU+TAU)%TAU)/seg);if(ci!==lastI){lastI=ci;if(g('snd').checked&&t<1)beep(1000+(ci%5)*60,.03,.05,'square')}draw();if(t<1)raf=requestAnimationFrame(step);else finish(w,it[w])};raf=requestAnimationFrame(step)}
+ g('t').value=ls.get('wheelItems','Pizza\nBurger\nSushi\nTacos\nPasta\nSalad');
+ g('t').addEventListener('input',upd);g('d').addEventListener('input',upd);g('go').onclick=spin;cvs.onclick=spin;
+ g('shuf').onclick=()=>{g('t').value=shuf(items()).join('\n');upd()};g('clr').onclick=()=>{g('t').value='';upd();show(0,'')};
+ g('pick').onclick=()=>{const it=items(),k=Math.max(1,Math.min(+g('k').value||1,it.length));g('pr').replaceChildren();if(!it.length){return}const pk=shuf(it).slice(0,k),d=document.createElement('div');d.className='r';d.innerHTML='<span></span><div class="row"></div>';d.firstChild.textContent=pk.map((v,i)=>(k>1?(i+1)+'. ':'')+v).join('   ');const cb=document.createElement('button');cb.className='btn';cb.textContent='Copy';cb.onclick=async()=>{try{await navigator.clipboard.writeText(pk.join('\n'));cb.textContent='Copied!'}catch(e){cb.textContent='Copy failed'}setTimeout(()=>{cb.textContent='Copy'},1500)};d.lastChild.append(cb);g('pr').append(d)};
+ dlg.addEventListener('close',()=>cancelAnimationFrame(raf),{once:true});upd()}
+const TBT=document.title,MODES={focus:'Focus',short:'Short break',long:'Long break'},fmtT=ms=>{const s=Math.ceil(Math.max(0,ms)/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),c=s%60;return(h?h+':'+String(m).padStart(2,'0'):String(m).padStart(2,'0'))+':'+String(c).padStart(2,'0')};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const PO={mode:'focus',run:false,end:0,left:25*6e4,cycle:0,iv:null,ui:null,wl:null,cfg:Object.assign({focus:25,short:5,long:15,every:4,auto:false,sound:true,wake:false},ls.get('pomoCfg',{})),sw:{run:false,t0:0,acc:0,laps:[]}};
+const poLog=()=>{const l=ls.get('pomoLog',{d:'',s:0,m:0});return l.d===today()?l:{d:today(),s:0,m:0}},poAdd=(s,m)=>{const l=poLog();l.s+=s;l.m+=m;ls.set('pomoLog',l)};
+const poDur=m=>Math.round(PO.cfg[m]*6e4),swMs=()=>PO.sw.acc+(PO.sw.run?Date.now()-PO.sw.t0:0);
+async function poWake(){try{const on=(PO.run||PO.sw.run)&&PO.cfg.wake;if(on&&navigator.wakeLock&&!PO.wl){PO.wl=await navigator.wakeLock.request('screen');PO.wl.addEventListener('release',()=>{PO.wl=null})}else if(!on&&PO.wl){await PO.wl.release();PO.wl=null}}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)poWake()});
+function poBadge(){const b=document.getElementById('tbadge'),on=PO.run||PO.sw.run;if(!b)return;b.hidden=!on;if(on){const t=PO.run?fmtT(PO.end-Date.now()):fmtT(swMs()).replace(/^0/,'');b.textContent=(PO.run?'':'SW ')+t;document.title=(PO.run?`${t} ${MODES[PO.mode]}`:`SW ${t}`)+' · '+TBT}else document.title=TBT}
+function poLoop(){if(PO.iv)return;PO.iv=setInterval(()=>{if(PO.run){PO.left=PO.end-Date.now();if(PO.left<=0)poDone()}poBadge();if(PO.ui)PO.ui();if(!PO.run&&!PO.sw.run){clearInterval(PO.iv);PO.iv=null}},250)}
+function poNotify(t,b){if(PO.cfg.sound){beep(880,.18,.2,'sine');beep(988,.18,.2,'sine',.22);beep(1175,.35,.2,'sine',.44)}try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}try{if('Notification' in window&&Notification.permission==='granted')new Notification(t,{body:b})}catch(e){}}
+function poDone(){const was=PO.mode;PO.run=false;if(was==='focus'){poAdd(1,PO.cfg.focus);PO.cycle++;PO.mode=PO.cycle%PO.cfg.every===0?'long':'short'}else PO.mode='focus';PO.left=poDur(PO.mode);poNotify(was==='focus'?'Focus session done':'Break over',was==='focus'?'Time for a '+MODES[PO.mode].toLowerCase()+'.':'Ready to focus again?');if(PO.cfg.auto)poStart();else poWake()}
+function poStart(){if(PO.run)return;if(PO.left<=0)PO.left=poDur(PO.mode);PO.run=true;PO.end=Date.now()+PO.left;try{if('Notification' in window&&Notification.permission==='default')Notification.requestPermission()}catch(e){}poLoop();poWake()}
+const poPause=()=>{if(!PO.run)return;PO.left=Math.max(0,PO.end-Date.now());PO.run=false;poWake();poBadge()},poReset=()=>{PO.run=false;PO.left=poDur(PO.mode);poWake();poBadge()},poMode=m=>{PO.run=false;PO.mode=m;PO.left=poDur(m);poWake();poBadge()},poSkip=()=>{const m=PO.mode==='focus'?(PO.cycle%PO.cfg.every===PO.cfg.every-1?'long':'short'):'focus';if(PO.mode==='focus')PO.cycle++;poMode(m)};
+function pomoUI(B){
+ B.innerHTML=`<div class="row" role="tablist"><button class="btn p" id="pm-tp" role="tab">Pomodoro</button><button class="btn" id="pm-ts" role="tab">Stopwatch</button></div>
+<div id="pm-a"><div class="row" id="pm-modes">${Object.entries(MODES).map(([k,v])=>`<button class="btn" data-m="${k}">${v}</button>`).join('')}</div>
+<div class="pm-clock"><svg viewBox="0 0 200 200" width="240" height="240" aria-hidden="true"><circle cx="100" cy="100" r="90" fill="none" stroke="var(--line)" stroke-width="10"/><circle id="pm-r" cx="100" cy="100" r="90" fill="none" stroke="var(--acc)" stroke-width="10" stroke-linecap="round" stroke-dasharray="565.5" stroke-dashoffset="0" transform="rotate(-90 100 100)"/></svg><div class="pm-time" id="pm-t" role="timer" aria-live="off"></div><div class="pm-lab" id="pm-l"></div></div>
+<div class="row" style="justify-content:center"><button class="btn p" id="pm-go">Start</button><button class="btn" id="pm-rs">Reset</button><button class="btn" id="pm-sk">Skip</button></div>
+<label class="opt"><span>Working on</span><input type="text" id="pm-task" maxlength="60" placeholder="Optional: what is this session for?" aria-label="Task"></label>
+<section class="pp-s"><h4>Settings</h4><label class="opt"><span>Focus (min)</span><input type="number" id="pm-f" min="1" max="180"></label><label class="opt"><span>Short break (min)</span><input type="number" id="pm-s" min="1" max="60"></label><label class="opt"><span>Long break (min)</span><input type="number" id="pm-lg" min="1" max="120"></label><label class="opt"><span>Long break after</span><input type="number" id="pm-e" min="2" max="12"></label>
+<label class="pp-ck"><input type="checkbox" id="pm-au"><span>Start the next session automatically</span></label><label class="pp-ck"><input type="checkbox" id="pm-sn"><span>Play a sound when time is up</span></label><label class="pp-ck"><input type="checkbox" id="pm-wk"><span>Keep the screen on while the timer runs</span></label></section>
+<div class="pp-info" id="pm-log"></div><div class="row"><button class="btn" id="pm-clr">Clear today's log</button></div></div>
+<div id="pm-b" hidden><div class="pm-time" id="sw-t" style="margin:18px 0"></div><div class="row" style="justify-content:center"><button class="btn p" id="sw-go">Start</button><button class="btn" id="sw-lap">Lap</button><button class="btn" id="sw-rs">Reset</button><button class="btn" id="sw-log">Add to focus log</button></div><div class="res" id="sw-laps"></div><div class="row"><button class="btn" id="sw-cp" hidden>Copy laps</button></div></div>
+<div class="pp-st">Timers keep running if you close this window. Time is measured by the clock, so it stays accurate even if the tab is in the background.</div>`;
+ const g=id=>B.querySelector('#'+id);let view='a';
+ const cfgIn=()=>{g('pm-f').value=PO.cfg.focus;g('pm-s').value=PO.cfg.short;g('pm-lg').value=PO.cfg.long;g('pm-e').value=PO.cfg.every;g('pm-au').checked=PO.cfg.auto;g('pm-sn').checked=PO.cfg.sound;g('pm-wk').checked=PO.cfg.wake};
+ const render=()=>{g('pm-a').hidden=view!=='a';g('pm-b').hidden=view!=='b';g('pm-tp').classList.toggle('p',view==='a');g('pm-ts').classList.toggle('p',view==='b');
+  const left=PO.run?Math.max(0,PO.end-Date.now()):PO.left,tot=poDur(PO.mode);g('pm-t').textContent=fmtT(left);g('pm-l').textContent=MODES[PO.mode]+(PO.mode==='focus'?` · session ${PO.cycle%PO.cfg.every+1} of ${PO.cfg.every}`:'');g('pm-r').style.strokeDashoffset=565.5*(1-Math.max(0,Math.min(1,left/tot)));
+  g('pm-go').textContent=PO.run?'Pause':(left<tot?'Resume':'Start');g('pm-modes').querySelectorAll('button').forEach(b=>b.classList.toggle('p',b.dataset.m===PO.mode));const l=poLog();g('pm-log').innerHTML=`Today: <b>${l.s}</b> focus session${l.s===1?'':'s'} · <b>${l.m}</b> min focused`;
+  const ms=swMs(),cs=Math.floor(ms/10)%100,t=Math.floor(ms/1000);g('sw-t').textContent=`${String(Math.floor(t/3600)).padStart(2,'0')}:${String(Math.floor(t%3600/60)).padStart(2,'0')}:${String(t%60).padStart(2,'0')}.${String(cs).padStart(2,'0')}`;g('sw-go').textContent=PO.sw.run?'Stop':(ms?'Resume':'Start');g('sw-cp').hidden=!PO.sw.laps.length;
+  const lf=x=>{const t=Math.floor(x/1000);return`${String(Math.floor(t/60)).padStart(2,'0')}:${String(t%60).padStart(2,'0')}.${String(Math.floor(x/10)%100).padStart(2,'0')}`};
+  if(g('sw-laps').childElementCount!==PO.sw.laps.length)g('sw-laps').replaceChildren(...PO.sw.laps.map((L,i)=>{const d=document.createElement('div');d.className='r';d.textContent=`Lap ${i+1}: ${lf(L.split)}  ·  total ${lf(L.total)}`;return d}).reverse())};
+ PO.ui=render;dlg.addEventListener('close',()=>{PO.ui=null},{once:true});cfgIn();g('pm-task').value=ls.get('pomoTask','');
+ g('pm-tp').onclick=()=>{view='a';render()};g('pm-ts').onclick=()=>{view='b';render()};
+ g('pm-modes').onclick=e=>{const m=e.target.dataset.m;if(m){poMode(m);render()}};
+ g('pm-go').onclick=()=>{PO.run?poPause():poStart();render()};g('pm-rs').onclick=()=>{poReset();render()};g('pm-sk').onclick=()=>{poSkip();render()};
+ g('pm-task').addEventListener('input',()=>ls.set('pomoTask',g('pm-task').value));
+ const rd=()=>{const n=(id,a,b,d)=>Math.max(a,Math.min(b,Math.round(+g(id).value)||d));PO.cfg.focus=n('pm-f',1,180,25);PO.cfg.short=n('pm-s',1,60,5);PO.cfg.long=n('pm-lg',1,120,15);PO.cfg.every=n('pm-e',2,12,4);PO.cfg.auto=g('pm-au').checked;PO.cfg.sound=g('pm-sn').checked;PO.cfg.wake=g('pm-wk').checked;ls.set('pomoCfg',PO.cfg);if(!PO.run&&PO.left===poDur(PO.mode)||!PO.run&&PO.left>poDur(PO.mode))PO.left=poDur(PO.mode);poWake();render()};
+ B.querySelectorAll('#pm-a input[type=number],#pm-a input[type=checkbox]').forEach(e=>e.addEventListener('change',rd));
+ g('pm-clr').onclick=()=>{ls.set('pomoLog',{d:today(),s:0,m:0});render()};
+ g('sw-go').onclick=()=>{if(PO.sw.run){PO.sw.acc+=Date.now()-PO.sw.t0;PO.sw.run=false}else{PO.sw.t0=Date.now();PO.sw.run=true;poLoop()}poWake();poBadge();render()};
+ g('sw-lap').onclick=()=>{const t=swMs(),p=PO.sw.laps.length?PO.sw.laps[PO.sw.laps.length-1].total:0;if(t>0){PO.sw.laps.push({total:t,split:t-p});render()}};
+ g('sw-rs').onclick=()=>{PO.sw={run:false,t0:0,acc:0,laps:[]};poWake();poBadge();render()};
+ g('sw-log').onclick=()=>{const m=Math.round(swMs()/6e4);if(m>0){poAdd(0,m);g('sw-log').textContent='Added '+m+' min';setTimeout(()=>{g('sw-log').textContent='Add to focus log'},1800)}else{g('sw-log').textContent='Under 1 minute';setTimeout(()=>{g('sw-log').textContent='Add to focus log'},1800)}render()};
+ g('sw-cp').onclick=async()=>{const lf=x=>{const t=Math.floor(x/1000);return`${String(Math.floor(t/60)).padStart(2,'0')}:${String(t%60).padStart(2,'0')}.${String(Math.floor(x/10)%100).padStart(2,'0')}`};try{await navigator.clipboard.writeText(PO.sw.laps.map((L,i)=>`Lap ${i+1}\t${lf(L.split)}\t${lf(L.total)}`).join('\n'));g('sw-cp').textContent='Copied!'}catch(e){g('sw-cp').textContent='Copy failed'}setTimeout(()=>{g('sw-cp').textContent='Copy laps'},1500)};
+ if(PO.run||PO.sw.run)poLoop();render()}
+
 function textUI(t,B){window.runCur=null;
  B.innerHTML=`<textarea id="tx" placeholder="Type or paste text…"></textarea>`+(t.text===1?`<div class="cnt"><div><b id="c1">0</b><span>Words</span></div><div><b id="c2">0</b><span>Characters</span></div><div><b id="c3">0</b><span>Sentences</span></div><div><b id="c4">0</b><span>Min to read</span></div></div>`:`<div class="row"><button class="btn" data-c="u">UPPER</button><button class="btn" data-c="l">lower</button><button class="btn" data-c="t">Title Case</button><button class="btn" data-c="s">Sentence case</button><button class="btn" id="cp">Copy</button></div>`);
  const tx=$('#tx');
@@ -952,6 +1047,7 @@ function textUI(t,B){window.runCur=null;
 $('#d-x').onclick=()=>dlg.close();
 dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
 $('#kb').onclick=()=>kdlg.showModal();
+$('#tbadge').onclick=()=>openTool('pomodoro');
 
 /* theme + shortcuts */
 function theme(m){document.documentElement.dataset.theme=m;$('#theme').innerHTML=ico(m==='dark'?'sun':'moon');ls.set('theme',m)}
