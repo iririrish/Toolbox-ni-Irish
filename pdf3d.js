@@ -734,7 +734,7 @@ async function buildGLB(S, opts) {
     }
   }
   const s2 = Math.SQRT1_2, ROT = { 'y': null, 'z': [-s2, 0, 0, s2], '-z': [s2, 0, 0, s2], '-y': [1, 0, 0, 0], 'x': [0, 0, s2, s2], '-x': [0, 0, -s2, s2] };
-  const root = { name: 'U3D scene', children: [] };
+  const root = { name: (S.sourceFormat || 'U3D') + ' scene', children: [] };
   if (ROT[up]) root.rotation = ROT[up];
   const units = S.units && isFinite(S.units) && S.units > 0 && Math.abs(S.units - 1) > 1e-9 ? S.units : 1;
   if (units !== 1) root.scale = [units, units, units];
@@ -780,7 +780,7 @@ async function buildGLB(S, opts) {
   // watermark
   if (opts.copyright) { J.asset.copyright = String(opts.copyright).slice(0, 500); }
   if (opts.label && opts.label.png) addLabel(J, B, world, opts.label);
-  J.asset.extras = { source: 'Converted from a 3D PDF (U3D) with Toolbox ni Irish', upAxis: up, upAxisSource: upSrc };
+  J.asset.extras = { source: 'Converted from a 3D PDF (' + (S.sourceFormat || 'U3D') + ') with Toolbox ni Irish', upAxis: up, upAxisSource: upSrc };
   if (opts.copyright) J.asset.extras.copyright = J.asset.copyright;
   const glb = B.finish();
   return { glb, stats, notes, up, upSrc, bounds: world };
@@ -1168,7 +1168,32 @@ async function convertU3D(u3dBytes, opts) {
   return r;
 }
 
-const API = { extractFromPDF, decodeU3D, buildGLB, validateGLB, convertU3D, watermarkGLB, readGLB, kindOf, P3Error, version: '1.0' };
+/* PRC models: prc3d.js reads the file into the same scene description, then the same builder and checks run */
+function getPRC(url) {
+  if (G.PRC3D) return G.PRC3D;
+  if (typeof module !== 'undefined' && module.exports && typeof require === 'function') return require('./prc3d.js');
+  if (typeof importScripts === 'function' && url) { importScripts(url); if (G.PRC3D) return G.PRC3D; }
+  fail('The PRC reader could not be loaded. Check your internet connection once, then try again.', 'error');
+}
+async function convertPRC(bytes, opts) {
+  opts = opts || {};
+  if (!opts.composeImage) opts.composeImage = defaultCompose;
+  if (opts.onProgress) opts.onProgress('Reading the PRC model…', 0.02);
+  let S;
+  try { S = await getPRC(opts.prcUrl).decodePRC(bytes, opts); }
+  catch (e) { if (e instanceof P3Error) throw e; if (e && e.code) throw new P3Error(e.message, e.code); throw e; }
+  if (opts.partialSource && !opts.allowPartial)
+    fail('This 3D model is incomplete in the PDF (its data is cut off or only partly stored). No GLB was made, so you do not get a broken file.', 'incomplete');
+  if (opts.onProgress) opts.onProgress('Writing the GLB file…', 0.97);
+  const r = await buildGLB(S, opts);
+  const errs = validateGLB(r.glb);
+  if (errs.length) fail('The converted file did not pass the safety check (' + errs.slice(0, 3).join(', ') + '), so it was not offered for download.', 'invalid');
+  r.notes = S.warnings.concat(r.notes);
+  r.truncated = false;
+  return r;
+}
+
+const API = { extractFromPDF, decodeU3D, buildGLB, validateGLB, convertU3D, convertPRC, watermarkGLB, readGLB, kindOf, P3Error, version: '1.0' };
 
 /* Web Worker mode: the page sends work here so the screen stays responsive */
 if (typeof WorkerGlobalScope !== 'undefined' && G instanceof WorkerGlobalScope) {
@@ -1181,7 +1206,8 @@ if (typeof WorkerGlobalScope !== 'undefined' && G instanceof WorkerGlobalScope) 
         const r = await extractFromPDF(m.bytes, G.PDFLib, onProgress);
         post({ ok: r });
       } else if (m.cmd === 'convert') {
-        const r = await convertU3D(m.bytes, Object.assign({}, m.opts, { onProgress }));
+        const o = Object.assign({}, m.opts, { onProgress, prcUrl: m.prc });
+        const r = m.kind === 'PRC' ? await convertPRC(m.bytes, o) : await convertU3D(m.bytes, o);
         post({ ok: r }, [r.glb.buffer]);
       } else if (m.cmd === 'watermark') {
         const r = watermarkGLB(m.bytes, m.opts);

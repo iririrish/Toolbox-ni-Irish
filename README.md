@@ -43,7 +43,7 @@ Offline support saves the page and its libraries in the browser's cache. The Lin
 
 | Category | Tools |
 |----------|-------|
-| Image | Image Compressor, Image Resizer, Image Converter (PNG/JPG/WEBP), Image Rotator and Flipper, Image to PDF, Background Remover, GIF Maker, GIF Remove Background, Video to GIF, Photo Frame Maker, Photo Print Sheet, Screenshot Stitcher |
+| Image | Image Compressor, Image Resizer, Image Converter (PNG/JPG/WEBP), Image Rotator and Flipper, Image to PDF, Background Remover, GIF Maker, GIF Remove Background, Video to GIF, Photo Frame Maker, Transparent Backdrop, Scrapbook / Flipbook Maker, Photo Print Sheet, Screenshot Stitcher |
 | PDF | PDF Merger, PDF Splitter / Page Extractor, PDF Page Rotator, PDF to JPG/PNG, PDF to Text, PDF Scanner |
 | Text | Word Counter, Case Converter, OCR (image or scanned PDF to text), Link Shortener, QR Code Generator, QR Code and Barcode Reader, Random Picker / Wheel Spinner, Pomodoro Timer and Focus Stopwatch |
 
@@ -74,6 +74,19 @@ Offline support saves the page and its libraries in the browser's cache. The Lin
 - Design: Retro-Futurism style (neon cyan, hot pink, and purple on deep indigo), chosen with the ui-ux-pro-max design skill. Fonts are Orbitron (headings) and Exo 2 (body), loaded from Google Fonts. Icons are inline SVG, so no icon library is needed.
 
 ## Changelog
+
+### v2.7 — PRC to GLB, Transparent Backdrop, Scrapbook / Flipbook Maker, and a link shortener fix
+- **3D PDF to GLB now converts PRC models** (the message "This PDF only has PRC models. Converting PRC to GLB is not supported yet" is gone for files it can read).
+  - New file `prc3d.js` reads the PRC file (sections, graphics styles and colors, the assembly tree with its transforms, triangle meshes, and B-rep surfaces) and hands the result to the same GLB builder, checker and watermark options as U3D. It runs in the Web Worker and is loaded only when a PRC model is converted.
+  - Read: ready-made triangle meshes (triangles, fans and stripes, with or without stored normals; missing normals are smoothed using the file's crease angle), colors, materials and transparency, part and assembly placement, and untrimmed B-rep surfaces (NURBS, plane, cylinder, cone, sphere, torus), including the compressed Bezier-patch form that Asymptote writes.
+  - Not read yet, and refused with a plain message instead of making a damaged GLB: highly compressed meshes, cut-to-shape (trimmed) CAD surfaces, blend and other rare surface types, mesh colors per vertex, polyfaces, textures, linked files. Lines and points are not carried into the GLB yet, and a note says how many were left out. The original `.prc` can still be downloaded.
+  - If a model is only partly readable the converter says so and offers "Make a partial GLB anyway", the same as for U3D.
+  - Checked with generated PRC files (meshes, transforms, transparency, spheres, cylinders, tori, NURBS patches), Asymptote output, and PRC inside real PDFs through the page; every GLB passed the Khronos glTF validator with no errors or warnings. Damaged and cut-off files were fuzzed and always end in a clear message.
+  - Credit: the PRC layout was worked out from the Asymptote PRC writer and describer (github.com/vectorgraphics/asymptote, GNU LGPL v3), including the number coding table. `prc3d.js` is therefore offered under the GNU LGPL v3 or later; the rest of the site is unchanged.
+- Added **Transparent Backdrop** (Image tools): puts a see-through colored rectangle behind a picture (with space and rounded corners you choose) or over it, instead of removing the background. Choose the color and opacity. Saves a PNG.
+- Added **Scrapbook / Flipbook Maker** (Image tools): add photos, scans or a PDF, put the pages in order, and save one HTML flipbook file with page turns, arrow keys, swipe and full screen. It opens in any browser and works offline. Then paste the web address where you put the file to get a **QR code** (PNG) and an optional **short link**. This site cannot host the flipbook for you, so the file must be put online somewhere first (a GitHub Pages repo or any web host).
+- **Fixed the Link Shortener** ("Could not reach the shortening service"): the request to is.gd is blocked by some browsers, so it now falls back to is.gd's script mode and then to its sister service v.gd. If neither can be reached the message still offers the manual is.gd link. The QR/flipbook short link uses the same code.
+- Added `prc3d.js` to the offline file list and bumped the offline cache to v2.7.
 
 ### v2.6 — Random Picker / Wheel Spinner and Pomodoro Timer and Focus Stopwatch
 - Added **Random Picker / Wheel Spinner** (in the Text tools).

@@ -278,7 +278,7 @@ dialog [hidden]{display:none!important}
 <script>
 const $=s=>document.querySelector(s);
 const P={wheel:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20M12 12V2M12 12l8.7 5M12 12l-8.7 5',timer:'M10 2h4M12 14l3-3M12 22a8 8 0 1 0 0-16 8 8 0 0 0 0 16',join:'M12 2v6M9 5l3 3 3-3M12 22v-6M9 19l3-3 3 3M4 12h16',qr:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM20 14v3M14 20h3M20 20v1',link:'M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7',print:'M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v8H6z',file:'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6',image:'M3 3h18v18H3zM8.5 10a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3M21 15l-5-5L5 21',layers:'M12 2l10 5-10 5L2 7zM2 17l10 5 10-5M2 12l10 5 10-5',cut:'M6 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6M6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6M20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12',rot:'M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5',type:'M4 7V4h16v3M9 20h6M12 4v16',scan:'M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10',find:'M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16M21 21l-4.3-4.3',film:'M2 2h20v20H2zM7 2v20M17 2v20M2 12h20M2 7h5M2 17h5M17 17h5M17 7h5',wand:'M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z',play:'M5 3l14 9-14 9z',frame:'M3 3h18v18H3zM8 8h8v8H8z',hash:'M4 9h16M4 15h16M10 3L8 21M16 3l-2 18',min:'M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7',max:'M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7',rep:'M17 1l4 4-4 4M3 11V9a4 4 0 0 1 4-4h14M7 23l-4-4 4-4M21 13v2a4 4 0 0 1-4 4H3',clock:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20M12 6v6l4 2',moon:'M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z',cube:'M12 2l9 5v10l-9 5-9-5V7zM12 22V12M21 7l-9 5-9-5',stamp:'M5 21h14M6 17h12v-2a2 2 0 0 0-2-2h-2V9a3 3 0 1 0-4 0v4H8a2 2 0 0 0-2 2z',sun:'M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4'};
-const IC={wheel:'wheel',pomodoro:'timer',stitch:'join',qrgen:'qr',qrread:'scan',shorten:'link',photoprint:'print',compress:'min',resize:'max',convert:'rep',rotate:'rot',img2pdf:'file',pdfmerge:'layers',pdfsplit:'cut',pdfrotate:'rot',bgremove:'wand',pdf2jpg:'image',pdf2text:'type',scanner:'scan',ocr:'find',gifmaker:'play',gifbg:'wand',vid2gif:'film',frame:'frame',wordcount:'hash',case:'type',pdf3d:'cube',glbmark:'stamp'};
+const IC={wheel:'wheel',pomodoro:'timer',stitch:'join',qrgen:'qr',qrread:'scan',shorten:'link',photoprint:'print',compress:'min',resize:'max',convert:'rep',rotate:'rot',img2pdf:'file',pdfmerge:'layers',pdfsplit:'cut',pdfrotate:'rot',bgremove:'wand',pdf2jpg:'image',pdf2text:'type',scanner:'scan',ocr:'find',gifmaker:'play',gifbg:'wand',vid2gif:'film',frame:'frame',wordcount:'hash',case:'type',pdf3d:'cube',glbmark:'stamp',backdrop:'frame',flipbook:'layers'};
 function ico(k){const n=typeof k==='string'?k:(k.soon?'clock':IC[k.id]||'file');return`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${(P[n]||P.file).split('M').filter(Boolean).map(d=>`<path d="M${d}"/>`).join('')}</svg>`}
 
 const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -441,11 +441,23 @@ const TOOLS=[
    segs.forEach(s=>{const a=Math.max(s.y,y0),b=Math.min(s.y+s.sh,y1);if(b>a)x.drawImage(s.c,0,s.sy+(a-s.y),W,b-a,0,a-y0,W,b-a)});
    out.push({name:'stitched'+(nc>1?'-'+(k+1):'')+'.'+o.fmt,blob:await toBlob(c,MIME(o.fmt),.95),big:1,note:W+' × '+(y1-y0)+' px'+(k===0?' · '+n+' screenshots'+(weak?' · '+weak+' join'+(weak>1?'s':'')+' had no clear overlap and '+(weak>1?'were':'was')+(med?' estimated from the other joins (a little repeated area is possible)':' joined directly'):''):'')})}
   return out}},
+{id:'backdrop',n:'Transparent Backdrop',e:'🔲',c:'Image',d:'Add a see-through colored rectangle behind (or over) a picture, instead of removing its background.',a:IMG,m:1,
+ opts:[{k:'where',l:'Rectangle',t:'select',o:['behind the picture, with space around it','over the whole picture'],v:'behind the picture, with space around it'},{k:'col',l:'Rectangle color',t:'color',v:'#000000'},{k:'op',l:'Rectangle opacity (%)',t:'range',min:5,max:100,step:5,v:50},{k:'pad',l:'Space around (px)',t:'number',v:'40'},{k:'rad',l:'Rounded corners (px)',t:'number',v:'24'}],
+ hint:'Works best with a picture that already has a transparent background (for example from the Background Remover): the see-through rectangle shows behind the subject. The result is always a PNG.',
+ run:async(fs,o,p)=>{const out=[],behind=o.where.startsWith('behind'),op=Math.max(.05,Math.min(1,(+o.op||50)/100)),pad=behind?Math.max(0,Math.min(2000,Math.round(+o.pad)||0)):0;
+  for(let i=0;i<fs.length;i++){p(`Image ${i+1}/${fs.length}…`);await tick();const im=await loadImg(fs[i]),w=im.naturalWidth,h=im.naturalHeight,W=w+2*pad,H=h+2*pad;
+   if(W*H>64e6)throw new Error(fs[i].name+' is too large for this tool. Make it smaller first.');
+   const c=cv(W,H),x=c.getContext('2d'),r=Math.max(0,Math.min(Math.min(W,H)/2,Math.round(+o.rad)||0));
+   const rect=()=>{x.beginPath();if(r&&x.roundRect)x.roundRect(0,0,W,H,r);else x.rect(0,0,W,H)};
+   if(behind){x.globalAlpha=op;x.fillStyle=o.col;rect();x.fill();x.globalAlpha=1;x.drawImage(im,pad,pad)}
+   else{x.drawImage(im,0,0);x.save();rect();x.clip();x.globalAlpha=op;x.fillStyle=o.col;x.fillRect(0,0,W,H);x.restore()}
+   out.push({name:base(fs[i].name)+'-backdrop.png',blob:await toBlob(c,'image/png'),note:W+' × '+H+' px'})}return out}},
+{id:'flipbook',n:'Scrapbook / Flipbook Maker',e:'📖',c:'Image',d:'Turn pictures or a PDF into a page-turning flipbook file, then make a QR code and short link to share it.',wide:1,custom:flipUI},
 {id:'photoprint',n:'Photo Print Sheet',e:'🖨️',c:'Image',d:'ID photos on a sheet: pick the photo size, paper and copies, then save a print-ready PDF.',a:IMG,wide:1,custom:photoUI},
 {id:'shorten',n:'Link Shortener',e:'🔗',c:'Text',d:'Turn a long link into a short one you can share.',custom:shortUI},
 {id:'qrgen',n:'QR Code Generator',e:'▦',c:'Text',d:'Styled QR codes for links, Wi-Fi, contacts, chats, places, events, Bitcoin and VietQR. Save as PNG, SVG or PDF.',wide:1,custom:qrgenUI},
 {id:'qrread',n:'QR Code and Barcode Reader',e:'▣',c:'Text',d:'Read QR codes and barcodes from a photo, screenshot or your camera.',custom:qrreadUI},
-{id:'pdf3d',n:'3D PDF to GLB',e:'🧊',c:'PDF',d:'Take the 3D model out of a 3D PDF (U3D) and save it as a GLB file, with an optional watermark.',wide:1,custom:pdf3dUI},
+{id:'pdf3d',n:'3D PDF to GLB',e:'🧊',c:'PDF',d:'Take the 3D model out of a 3D PDF (U3D or PRC) and save it as a GLB file, with an optional watermark.',wide:1,custom:pdf3dUI},
 {id:'glbmark',n:'GLB Watermark',e:'🔏',c:'Image',d:'Add a visible label and a hidden copyright tag to a GLB 3D model.',wide:1,custom:glbmarkUI},
 {id:'wheel',n:'Random Picker / Wheel Spinner',e:'🎡',c:'Text',d:'Spin a wheel, pick random winners, or shuffle a list. Fair and private.',wide:1,custom:wheelUI},
 {id:'pomodoro',n:'Pomodoro Timer and Focus Stopwatch',e:'⏱',c:'Text',d:'Focus and break timer with a session log, plus a stopwatch with laps.',custom:pomoUI},
@@ -660,12 +672,15 @@ ${rowN('m','Margin','Page margin')}${rowN('g','Spacing','Space between photos')}
  let lw=0;new ResizeObserver(()=>{const w=g('wrap').clientWidth;if(w!==lw){lw=w;draw()}}).observe(g('wrap'));
  fill();draw()}
 
+// is.gd blocks plain cross-site requests in some browsers, so fall back to its script (JSONP) mode, then to its sister service v.gd
+const jsonpGet=u=>new Promise((ok,no)=>{const n='__sh'+Math.random().toString(36).slice(2),s=document.createElement('script');let t;const end=()=>{clearTimeout(t);delete window[n];s.remove()};t=setTimeout(()=>{end();no(new Error('timeout'))},12000);window[n]=d=>{end();ok(d)};s.onerror=()=>{end();no(new Error('blocked'))};s.src=u+'&callback='+n;document.head.appendChild(s)});
+async function shortAsk(q){let last;for(const h of['is.gd','v.gd']){const u='https://'+h+'/create.php?format=json&'+q;for(const m of[async()=>(await fetch(u)).json(),()=>jsonpGet(u)]){try{const d=await m();if(d&&(d.shorturl||d.errormessage))return d}catch(x){last=x}}}throw last||new Error('unreachable')}
 function shortUI(B){
  B.innerHTML=`<label class="opt"><span>Long link</span><input type="text" id="sh-u" inputmode="url" autocomplete="off" placeholder="https://example.com/a/very/long/link" aria-label="Link to shorten"></label>
 <label class="opt"><span>Custom name</span><input type="text" id="sh-a" autocomplete="off" maxlength="30" placeholder="optional, e.g. my_photos" aria-label="Custom name for the short link"></label>
 <div class="row"><button class="btn p" id="sh-go">Shorten link</button><button class="btn" id="sh-me" hidden>Use this website's link</button></div>
 <div class="err" id="sh-err" role="alert"></div><div class="res" id="sh-res"></div>
-<div class="pp-st">The link you type is sent to is.gd, a free shortening service, to make the short link, so this tool needs internet. Anyone who has a short link can open it.</div>
+<div class="pp-st">The link you type is sent to is.gd (or its sister service v.gd), a free shortening service, to make the short link, so this tool needs internet. Anyone who has a short link can open it.</div>
 <div class="row" style="align-items:center"><b>Recent short links</b><button class="btn" id="sh-clr" hidden>Clear</button></div><div class="res" id="sh-his"></div>`;
  const g=id=>B.querySelector('#sh-'+id),HK='shortHist';let hist=ls.get(HK,[]);
  const row=(long,short)=>{const d=document.createElement('div');d.className='r';d.innerHTML='<span></span><div class="row"></div>';const sp=d.firstChild,a=document.createElement('a');a.href=short;a.target='_blank';a.rel='noopener';a.textContent=short;sp.append(a);
@@ -679,7 +694,7 @@ function shortUI(B){
   if(!/^https?:$/.test(url.protocol)){e.textContent='Only http and https links can be shortened.';return}
   const al=g('a').value.trim();if(al&&!/^[A-Za-z0-9_]+$/.test(al)){e.textContent='The custom name can only use letters, numbers and underscores.';return}
   const q='url='+encodeURIComponent(url.href)+(al?'&shorturl='+encodeURIComponent(al):''),b=g('go'),old=b.textContent;b.disabled=true;b.textContent='Shortening…';
-  try{const r=await fetch('https://is.gd/create.php?format=json&'+q),d=await r.json();
+  try{const d=await shortAsk(q);
    if(d.shorturl){g('res').append(row(url.href,d.shorturl));hist=[[url.href,d.shorturl],...hist.filter(h=>h[1]!==d.shorturl)].slice(0,10);ls.set(HK,hist);showHist()}
    else e.textContent=d.errormessage||'The service could not shorten this link.'}
   catch(x){e.textContent='Could not reach the shortening service. Check your internet, or ';const a2=document.createElement('a');a2.href='https://is.gd/create.php?format=simple&'+q;a2.target='_blank';a2.rel='noopener';a2.textContent='open is.gd to finish';e.append(a2,'.')}
@@ -745,7 +760,7 @@ const P3LIB=CDN+'pdf-lib/1.17.1/pdf-lib.min.js',MV='https://cdn.jsdelivr.net/npm
 let P3W=null,P3N=0;
 async function p3direct(cmd,d,onP){await lib('pdf3d.js');
  if(cmd==='extract'){await lib(P3LIB);return PDF3D.extractFromPDF(d.bytes,PDFLib,onP)}
- if(cmd==='convert')return PDF3D.convertU3D(d.bytes,{...d.opts,onProgress:onP});
+ if(cmd==='convert'){if(d.kind==='PRC'){await lib('prc3d.js');return PDF3D.convertPRC(d.bytes,{...d.opts,onProgress:onP})}return PDF3D.convertU3D(d.bytes,{...d.opts,onProgress:onP})}
  return PDF3D.watermarkGLB(d.bytes,d.opts)}
 function p3call(cmd,d,onP){
  if(P3W===null){try{P3W=new Worker('pdf3d.js')}catch(e){P3W=false}}
@@ -756,7 +771,7 @@ function p3call(cmd,d,onP){
   const h=e=>{const m=e.data;if(m.id!==id)return;if(m.progress){onP&&onP(m.progress.text,m.progress.f);return}done();m.err?no(Object.assign(new Error(m.err.message),{code:m.err.code})):ok(m.ok)};
   const er=e=>{e.preventDefault();done();w.terminate();P3W=false;p3direct(cmd,d,onP).then(ok,no)};
   w.addEventListener('message',h);w.addEventListener('error',er);
-  w.postMessage({id,cmd,pdflib:P3LIB,...d})})}
+  w.postMessage({id,cmd,pdflib:P3LIB,prc:new URL('prc3d.js',location.href).href,...d})})}
 function p3stop(){if(P3W){P3W.terminate();P3W=null}}
 function wmHTML(n){const s=(id,l,a,d)=>`<label class="opt"><span>${l}</span><select id="${n}-${id}">${a.map(([v,t])=>`<option value="${v}"${v===d?' selected':''}>${t}</option>`).join('')}</select></label>`;
  return `<section class="pp-s"><h4><i>${n==='p3'?3:2}</i>Watermark (optional)</h4>
@@ -805,7 +820,7 @@ function p3prog(B,n){const bar=B.querySelector('#'+n+'-bar'),st=B.querySelector(
 
 function pdf3dUI(B){
  B.innerHTML=`<div class="pp" id="p3"><div class="pp-col">
-<section class="pp-s"><h4><i>1</i>3D PDF</h4><div class="drop" id="p3-drop" tabindex="0" role="button"><h3>Drop a 3D PDF here</h3><small>or click to choose. A .u3d or .prc file also works.</small></div>
+<section class="pp-s"><h4><i>1</i>3D PDF</h4><div class="drop" id="p3-drop" tabindex="0" role="button"><h3>Drop a 3D PDF here</h3><small>or click to choose. A .u3d or .prc file also works. Both U3D and PRC 3D models can be converted.</small></div>
 <progress id="p3-bar" max="1" value="0" hidden style="width:100%;accent-color:var(--acc)"></progress><div class="pp-st" id="p3-st" role="status" aria-live="polite"></div><div class="err" id="p3-er" role="alert"></div>
 <div id="p3-list" class="pp-col" hidden></div></section>
 <section class="pp-s"><h4><i>2</i>Options</h4>
@@ -828,21 +843,21 @@ ${wmHTML('p3')}
   const L=g('list');L.hidden=false;L.innerHTML='';
   const h=document.createElement('div');h.className='pp-info';h.innerHTML=`Found <b>${ms.length}</b> 3D model${ms.length>1?'s':''}${found.encrypted?' (protected PDF, opened without a password)':''}${found.damaged?'. The PDF is damaged, so models were recovered byte by byte':''}.`;L.appendChild(h);
   ms.forEach((m,i)=>{const row=document.createElement('label');row.className='pp-ck';row.style.alignItems='flex-start';
-   const ok=m.kind==='U3D'&&m.bytes;const rb=document.createElement('input');rb.type='radio';rb.name='p3m';rb.disabled=!ok;rb.onchange=()=>{pick=i;g('go').disabled=false;g('out').innerHTML=''};
+   const ok=(m.kind==='U3D'||m.kind==='PRC')&&m.bytes;const rb=document.createElement('input');rb.type='radio';rb.name='p3m';rb.disabled=!ok;rb.onchange=()=>{pick=i;g('go').disabled=false;g('out').innerHTML=''};
    const t=document.createElement('span');const where=[m.page?'page '+m.page:'',m.label?'"'+m.label+'"':''].filter(Boolean).join(' · ');
    t.innerHTML=`<b>Model ${i+1}</b> <span class="tag">${m.kind}</span>${m.bytes?' <span class="tag">'+mb(m.bytes.length)+'</span>':''}<br><small style="color:var(--mute)"></small>`;
    const sm=t.querySelector('small');
    if(m.error)sm.textContent=(where?where+' · ':'')+m.error;
-   else if(m.kind==='PRC'){sm.textContent=(where?where+' · ':'')+'PRC models cannot be converted to GLB yet. You can download the original PRC file and open it in a CAD tool that reads PRC.';
+   else if(m.kind==='PRC'){sm.textContent=(where?where+' · ':'')+'PRC model. Meshes and plain surfaces convert to GLB. Models that use compressed or cut-to-shape CAD surfaces are refused with a clear message instead of being converted wrongly. You can also download the original PRC file.';
     const b=document.createElement('button');b.className='btn';b.textContent='Download .prc';b.style.marginTop='6px';b.onclick=e=>{e.preventDefault();const u=URL.createObjectURL(new Blob([m.bytes],{type:'model/prc'}));urls.push(u);const a=document.createElement('a');a.href=u;a.download=base(src.name)+(ms.length>1?'-model'+(i+1):'')+'.prc';a.click()};t.appendChild(document.createElement('br'));t.appendChild(b)}
    else sm.textContent=(where||'Embedded model')+(m.partial?' · data is cut off':'');
    row.append(rb,t);L.appendChild(row);
    if(ok&&pick<0){pick=i;rb.checked=true;g('go').disabled=false}});
-  if(pick<0)setErr(ms.some(m=>m.kind==='PRC')?'This PDF only has PRC models. Converting PRC to GLB is not supported yet, but you can download the PRC file above.':'None of the models could be read.')}
+  if(pick<0)setErr('None of the models could be read.')}
  async function convert(allowPartial){const m=found&&found.models[pick];if(!m)return;setErr('');g('out').innerHTML='';
   let wo;try{wo=await wm()}catch(e){setErr(e.message);return}
   const my=++job,btn=g('go');btn.disabled=true;btn.textContent='Converting…';prog('Reading the 3D model…',0);
-  try{const r=await p3call('convert',{bytes:m.bytes,opts:{orientation:g('up').value,doubleSided:g('ds').checked,allowPartial:!!allowPartial,partialSource:!!m.partial,...wo}},(t,x)=>{if(my===job)prog(t,x)});
+  try{const r=await p3call('convert',{bytes:m.bytes,kind:m.kind,opts:{orientation:g('up').value,doubleSided:g('ds').checked,allowPartial:!!allowPartial,partialSource:!!m.partial,...wo}},(t,x)=>{if(my===job)prog(t,x)});
    if(my!==job)return;prog('',null);
    const name=base(src.name)+(found.models.length>1?'-model'+(pick+1):'')+(allowPartial?'-partial':'')+'.glb',blob=new Blob([r.glb],{type:'model/gltf-binary'});
    const s=r.stats,up={z:'Z',y:'Y','-z':'-Z','-y':'-Y',x:'X','-x':'-X'}[r.up]||r.up;
@@ -854,6 +869,118 @@ ${wmHTML('p3')}
   btn.disabled=false;btn.textContent='Convert to GLB'}
  p3drop(B,'p3-drop','application/pdf,.pdf,.u3d,.prc','',load);
  g('go').onclick=()=>convert(false);window.runCur=()=>{if(!g('go').disabled)convert(false)}}
+/* ===== v2.7 Flipbook (scrapbook) maker ===== */
+function flipViewer(P,T,C){
+ const $=id=>document.getElementById(id),n=P.length,L=Math.ceil(n/2),R=C.r;let f=0,cur=0,mode='';
+ const bk=$('bk'),st=$('st'),ct=$('ct'),one=$('one');
+ document.title=T;$('ti').textContent=T;
+ function build(){bk.innerHTML='';one.hidden=mode==='spread';bk.hidden=mode!=='spread';
+  if(mode==='spread')for(let k=0;k<L;k++){const l=document.createElement('div');l.className='lf';
+   const a=document.createElement('div'),b=document.createElement('div');a.className='fc';b.className='fc bk';
+   const i1=new Image(),i2=new Image();i1.src=P[2*k];i1.alt='Page '+(2*k+1);a.append(i1);
+   if(P[2*k+1]){i2.src=P[2*k+1];i2.alt='Page '+(2*k+2);b.append(i2)}
+   l.append(a,b);bk.append(l)}}
+ function show(){
+  if(mode==='spread'){[...bk.children].forEach((l,k)=>{const fl=k<f;l.classList.toggle('fl',fl);l.style.zIndex=fl?k+1:L-k+1});
+   bk.style.transform=f===0?'translateX(-25%)':f===L&&n%2===0?'translateX(25%)':'none';
+   const a=2*f,b=2*f+1;ct.textContent=(f===0?'1':f===L&&n%2===0?String(n):a+' – '+Math.min(b,n))+' / '+n}
+  else{one.src=P[cur];one.alt='Page '+(cur+1);ct.textContent=(cur+1)+' / '+n}
+  $('pv').disabled=mode==='spread'?f===0:cur===0;$('nx').disabled=mode==='spread'?f===L:cur===n-1}
+ function layout(){const aw=innerWidth-24,ah=innerHeight-110,sp=innerWidth>=760&&innerWidth>innerHeight*.9,m=sp?'spread':'single';
+  const ph=Math.min(ah,(sp?aw/2:aw)/R);st.style.setProperty('--pw',ph*R+'px');st.style.setProperty('--ph',ph+'px');
+  if(m!==mode){if(mode==='spread')cur=Math.min(n-1,2*f);else if(mode==='single')f=Math.min(L,Math.floor((cur+1)/2));mode=m;build()}show()}
+ function go(d){if(mode==='spread')f=Math.max(0,Math.min(L,f+d));else cur=Math.max(0,Math.min(n-1,cur+d));show()}
+ $('pv').onclick=()=>go(-1);$('nx').onclick=()=>go(1);
+ $('fs').onclick=()=>{const e=document.documentElement;if(document.fullscreenElement)document.exitFullscreen();else if(e.requestFullscreen)e.requestFullscreen()};
+ addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' ')go(1);else if(e.key==='ArrowLeft'||e.key==='PageUp')go(-1);else if(e.key==='Home'){f=0;cur=0;show()}else if(e.key==='End'){f=L;cur=n-1;show()}});
+ let x0=null;st.addEventListener('pointerdown',e=>{x0=e.clientX});
+ st.addEventListener('pointerup',e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;
+  if(Math.abs(dx)>40)go(dx<0?1:-1);else{const r=st.getBoundingClientRect();go(e.clientX<r.left+r.width/2?-1:1)}});
+ addEventListener('resize',layout);layout()}
+function flipHTML(pages,title,cfg){
+ const d=cfg.dark,css='html,body{margin:0;height:100%;background:'+(d?'#15161a':'#eceae4')+';color:'+(d?'#f1f1f1':'#222')+';font-family:system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none}'
+ +'#ti{text-align:center;padding:12px 16px 0;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'
+ +'#st{height:calc(100% - 100px);display:grid;place-items:center;perspective:2400px;--pw:300px;--ph:400px;touch-action:pan-y;cursor:pointer}'
+ +'#bk{position:relative;width:calc(var(--pw)*2);height:var(--ph);transform-style:preserve-3d;transition:transform .8s ease}'
+ +'.lf{position:absolute;left:50%;top:0;width:var(--pw);height:100%;transform-origin:left center;transform-style:preserve-3d;transition:transform .8s ease}.lf.fl{transform:rotateY(-180deg)}'
+ +'.fc{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fff;box-shadow:0 2px 14px rgba(0,0,0,.35);overflow:hidden}.fc.bk{transform:rotateY(180deg)}'
+ +'.fc img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}'
+ +'#one{width:var(--pw);height:var(--ph);object-fit:contain;background:#fff;box-shadow:0 2px 14px rgba(0,0,0,.35);pointer-events:none}'
+ +'#bar{display:flex;gap:14px;justify-content:center;align-items:center;height:60px}#bar button{min-width:44px;min-height:44px;font-size:22px;border-radius:10px;border:1px solid '+(d?'#444':'#bbb')+';background:'+(d?'#24262c':'#fff')+';color:inherit;cursor:pointer}#bar button:disabled{opacity:.35;cursor:default}#ct{min-width:90px;text-align:center;font-size:15px}'
+ +'@media (prefers-reduced-motion:reduce){#bk,.lf{transition:none}}';
+ const j=x=>JSON.stringify(x).replace(/</g,'\\u003c');
+ return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Flipbook</title><style>'+css+'</style></head><body><div id="ti"></div><div id="st"><div id="bk"></div><img id="one" alt="" hidden></div><div id="bar"><button id="pv" aria-label="Previous page">&#8249;</button><span id="ct" role="status" aria-live="polite"></span><button id="nx" aria-label="Next page">&#8250;</button><button id="fs" aria-label="Full screen">&#9974;</button></div><script>('+flipViewer.toString()+')('+j(pages)+','+j(title)+','+j(cfg)+')<\/script></body></html>'}
+
+function flipUI(B){
+ B.innerHTML=`<div class="pp-col">
+<section class="pp-s"><h4><i>1</i>Pages</h4><div class="drop" id="fl-drop" tabindex="0" role="button"><h3>Add pictures or a PDF</h3><small>Photos, scans, a PDF, or a mix. Click or drop here. Add as many as you like.</small></div>
+<progress id="fl-bar" max="1" value="0" hidden style="width:100%;accent-color:var(--acc)"></progress><div class="pp-st" id="fl-st" role="status" aria-live="polite"></div><div class="err" id="fl-er" role="alert"></div>
+<div id="fl-list" class="pp-col"></div></section>
+<section class="pp-s"><h4><i>2</i>Look</h4>
+<label class="opt"><span>Title</span><input type="text" id="fl-t" maxlength="80" value="My scrapbook" aria-label="Flipbook title"></label>
+<label class="opt"><span>Background</span><select id="fl-bg"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+<label class="opt"><span>Picture size</span><select id="fl-q"><option value="1000">Small file (1000 px)</option><option value="1400" selected>Standard (1400 px)</option><option value="2000">Sharp (2000 px)</option></select></label>
+<div class="pp-st">Every page is fitted onto the shape of the first page. The result is one HTML file: it opens in any browser, even offline, with page turns, arrow keys and swipe.</div>
+<div class="row"><button class="btn p" id="fl-go" disabled>Make flipbook</button></div><div id="fl-out" class="pp-col"></div></section>
+<section class="pp-s"><h4><i>3</i>Share with a link and QR code</h4>
+<div class="pp-st">This site cannot host your flipbook for you. Put the file on any web host (a GitHub Pages repo, Netlify Drop, your own site), then paste its web address below to get a QR code and a short link. A QR code only holds an address, so the file has to be online first.</div>
+<label class="opt"><span>Flipbook link</span><input type="text" id="fl-u" inputmode="url" autocomplete="off" placeholder="https://your-site.example/flipbook.html" aria-label="Where the flipbook is online"></label>
+<div class="row"><button class="btn p" id="fl-qr">Make QR code</button><button class="btn" id="fl-sh">Make a short link</button></div>
+<div class="err" id="fl-er2" role="alert"></div><div class="res" id="fl-sres"></div><div id="fl-qout" class="pp-col"></div></section></div>`;
+ const g=id=>B.querySelector('#fl-'+id),prog=p3prog(B,'fl');let pages=[],busy=false,thumbN=0;
+ const err=t=>{g('er').textContent=t||''};
+ const mk=async(blob)=>{const im=await loadImg(blob),k=Math.min(1,2000/Math.max(im.naturalWidth,im.naturalHeight)),w=Math.max(1,Math.round(im.naturalWidth*k)),h=Math.max(1,Math.round(im.naturalHeight*k)),c=cv(w,h),x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(im,0,0,w,h);
+  const t=Math.min(1,96/Math.max(w,h)),tc=cv(Math.max(1,Math.round(w*t)),Math.max(1,Math.round(h*t)));tc.getContext('2d').drawImage(c,0,0,tc.width,tc.height);
+  return{blob:await toBlob(c,'image/jpeg',.9),w,h,th:tc.toDataURL('image/jpeg',.7)}};
+ function draw(){const L=g('list');L.replaceChildren();g('go').disabled=!pages.length||busy;
+  pages.forEach((p,i)=>{const r=document.createElement('div');r.className='r';r.style.alignItems='center';
+   const im=new Image();im.src=p.th;im.alt='';im.style.cssText='height:52px;width:auto;border:1px solid var(--line);flex:none';
+   const sp=document.createElement('span');sp.textContent='Page '+(i+1)+' · '+p.name;sp.style.cssText='flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap';
+   const bx=document.createElement('div');bx.className='row';
+   const b=(t,l,fn,dis)=>{const e=document.createElement('button');e.className='btn';e.textContent=t;e.setAttribute('aria-label',l+' page '+(i+1));e.disabled=!!dis;e.onclick=fn;return e};
+   bx.append(b('↑','Move up',()=>{[pages[i-1],pages[i]]=[pages[i],pages[i-1]];draw()},i===0),b('↓','Move down',()=>{[pages[i+1],pages[i]]=[pages[i],pages[i+1]];draw()},i===pages.length-1),b('✕','Remove',()=>{pages.splice(i,1);draw()}));
+   r.append(im,sp,bx);L.append(r)})}
+ async function add(files){if(busy)return;busy=true;err('');g('out').replaceChildren();g('go').disabled=true;let bad=0;
+  try{for(const f of files){
+   if(f.type==='application/pdf'||/\.pdf$/i.test(f.name)){prog('Opening '+f.name+'…',0);const pdf=await pdfjs(f),n=pdf.numPages;
+    if(pages.length+n>300){err('That is more than 300 pages in total. Split the PDF first.');break}
+    for(let i=1;i<=n;i++){prog(`${f.name}: page ${i}/${n}…`,i/n);const c=await renderPg(pdf,i,Math.min(2.5,2000/Math.max(...(await pdf.getPage(i).then(p=>{const v=p.getViewport({scale:1});return[v.width,v.height]}))) ));const m=await mk(await toBlob(c,'image/jpeg',.92));pages.push({...m,name:f.name+' p'+i});await tick()}}
+   else if(f.type.startsWith('image/')){prog('Reading '+f.name+'…',null);try{const m=await mk(f);pages.push({...m,name:f.name})}catch(e){bad++}}
+   else bad++}}
+  catch(e){err(e.message||'A file could not be read.')}
+  if(bad)err((g('er').textContent?g('er').textContent+' ':'')+bad+' file'+(bad>1?'s were':' was')+' skipped because it is not a picture or PDF this tool can read.');
+  prog('',null);busy=false;draw()}
+ const inp=document.createElement('input');inp.type='file';inp.accept='image/*,application/pdf,.pdf';inp.multiple=true;const dz=g('drop');
+ dz.onclick=()=>inp.click();inp.onchange=()=>{if(inp.files.length)add([...inp.files]);inp.value=''};
+ dz.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();inp.click()}};
+ ['dragover','dragenter'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.add('over')}));
+ ['dragleave','drop'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.remove('over')}));
+ dz.addEventListener('drop',e=>{if(e.dataTransfer.files.length)add([...e.dataTransfer.files])});
+ g('go').onclick=async()=>{if(busy||!pages.length)return;busy=true;g('go').disabled=true;err('');const out=g('out');out.replaceChildren();
+  try{const Q=+g('q').value,f0=pages[0],r=f0.w/f0.h,W=r>=1?Q:Math.round(Q*r),H=r>=1?Math.round(Q/r):Q,data=[];
+   for(let i=0;i<pages.length;i++){prog(`Preparing page ${i+1}/${pages.length}…`,i/pages.length);await tick();const im=await loadImg(pages[i].blob),c=cv(W,H),x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,H);const k=Math.min(W/im.naturalWidth,H/im.naturalHeight),w=im.naturalWidth*k,h=im.naturalHeight*k;x.drawImage(im,(W-w)/2,(H-h)/2,w,h);data.push(c.toDataURL('image/jpeg',.82));URL.revokeObjectURL(im.src)}
+   const title=g('t').value.trim()||'Flipbook',html=flipHTML(data,title,{r:W/H,dark:g('bg').value==='dark'}),blob=new Blob([html],{type:'text/html'}),name=(title.replace(/[^\p{L}\p{N} ._-]/gu,'').trim()||'flipbook')+'.html';
+   prog('',null);const d=document.createElement('div');d.className='r';const s=document.createElement('span');s.textContent=name+' · '+mb(blob.size)+' · '+pages.length+' page'+(pages.length>1?'s':'');
+   const a=document.createElement('a');a.className='btn p';a.textContent='Download flipbook';a.href=URL.createObjectURL(blob);urls.push(a.href);a.download=name;d.append(s,a);
+   const pv=document.createElement('a');pv.className='btn';pv.textContent='Open preview';pv.href=a.href;pv.target='_blank';pv.rel='noopener';d.append(pv);out.append(d);
+   const fr=document.createElement('iframe');fr.title='Flipbook preview';fr.src=a.href;fr.style.cssText='width:100%;height:min(70vh,560px);border:1px solid var(--line);border-radius:6px';out.append(fr)}
+  catch(e){prog('',null);err(e.message||'The flipbook could not be made.')}
+  busy=false;g('go').disabled=!pages.length};
+ const cleanUrl=()=>{const e=g('er2');e.textContent='';let u=g('u').value.trim();if(!u){e.textContent='Paste the web address of your flipbook first.';return null}
+  if(!/^[a-z][a-z0-9+.-]*:/i.test(u))u='https://'+u;try{const x=new URL(u);if(!/^https?:$/.test(x.protocol))throw 0;return x.href}catch(x){e.textContent='That does not look like a web address.';return null}};
+ g('qr').onclick=async()=>{const u=cleanUrl();if(!u)return;const o=g('qout');o.replaceChildren();
+  try{await lib(QRL);const m=qrMatrix(u,'M'),n=m.length,q=4,sc=Math.max(4,Math.floor(640/(n+2*q))),sz=(n+2*q)*sc,c=cv(sz,sz),x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,sz,sz);x.fillStyle='#000';
+   for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(m[r][k])x.fillRect((k+q)*sc,(r+q)*sc,sc,sc);
+   c.style.cssText='width:min(100%,260px);height:auto;border:1px solid var(--line);image-rendering:pixelated';c.setAttribute('role','img');c.setAttribute('aria-label','QR code for '+u);
+   const b=await toBlob(c,'image/png'),a=document.createElement('a');a.className='btn p';a.textContent='Download QR (PNG)';a.href=URL.createObjectURL(b);urls.push(a.href);a.download='flipbook-qr.png';
+   const t=document.createElement('div');t.className='pp-st';t.textContent=u;o.append(c,t,a)}
+  catch(e){g('er2').textContent=e.message||'The QR code could not be made.'}};
+ g('sh').onclick=async()=>{const u=cleanUrl();if(!u)return;const e=g('er2'),res=g('sres'),b=g('sh');res.replaceChildren();b.disabled=true;const old=b.textContent;b.textContent='Shortening…';
+  try{const d=await shortAsk('url='+encodeURIComponent(u));if(d.shorturl){const r=document.createElement('div');r.className='r';const a=document.createElement('a');a.href=d.shorturl;a.target='_blank';a.rel='noopener';a.textContent=d.shorturl;const cb=document.createElement('button');cb.className='btn';cb.textContent='Copy';cb.onclick=async()=>{try{await navigator.clipboard.writeText(d.shorturl);cb.textContent='Copied!'}catch(x){cb.textContent='Copy failed'}setTimeout(()=>{cb.textContent='Copy'},1800)};r.append(a,cb);res.append(r);g('u').value=d.shorturl}
+   else e.textContent=d.errormessage||'The service could not shorten this link.'}
+  catch(x){e.textContent='Could not reach the shortening service. You can still make the QR code from the full link.'}
+  b.disabled=false;b.textContent=old};
+ draw();window.runCur=()=>{if(!g('go').disabled)g('go').click()}}
 
 function glbmarkUI(B){
  B.innerHTML=`<div class="pp" id="gw"><div class="pp-col">

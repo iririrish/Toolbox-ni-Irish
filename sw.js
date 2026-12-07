@@ -1,5 +1,5 @@
-const V='toolbox-v2.6';
-const CORE=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png','pdf3d.js'];
+const V='toolbox-v2.7';
+const CORE=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png','pdf3d.js','prc3d.js'];
 const C='https://cdnjs.cloudflare.com/ajax/libs/';
 const LIBS=[C+'pdf-lib/1.17.1/pdf-lib.min.js',C+'jspdf/2.5.1/jspdf.umd.min.js',C+'pdf.js/3.11.174/pdf.min.js',C+'pdf.js/3.11.174/pdf.worker.min.js',C+'tesseract.js/5.0.5/tesseract.min.js'];
 const ESM=['https://cdn.jsdelivr.net/npm/gifenc@1.0.3/+esm','https://cdn.jsdelivr.net/npm/gifuct-js@2.1.2/+esm','https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js','https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js','https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js','https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js'];
