@@ -278,7 +278,7 @@ dialog [hidden]{display:none!important}
 <script>
 const $=s=>document.querySelector(s);
 const P={wheel:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20M12 12V2M12 12l8.7 5M12 12l-8.7 5',timer:'M10 2h4M12 14l3-3M12 22a8 8 0 1 0 0-16 8 8 0 0 0 0 16',join:'M12 2v6M9 5l3 3 3-3M12 22v-6M9 19l3-3 3 3M4 12h16',qr:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM20 14v3M14 20h3M20 20v1',link:'M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7',print:'M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v8H6z',file:'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6',image:'M3 3h18v18H3zM8.5 10a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3M21 15l-5-5L5 21',layers:'M12 2l10 5-10 5L2 7zM2 17l10 5 10-5M2 12l10 5 10-5',cut:'M6 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6M6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6M20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12',rot:'M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5',type:'M4 7V4h16v3M9 20h6M12 4v16',scan:'M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10',find:'M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16M21 21l-4.3-4.3',film:'M2 2h20v20H2zM7 2v20M17 2v20M2 12h20M2 7h5M2 17h5M17 17h5M17 7h5',wand:'M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z',play:'M5 3l14 9-14 9z',frame:'M3 3h18v18H3zM8 8h8v8H8z',hash:'M4 9h16M4 15h16M10 3L8 21M16 3l-2 18',min:'M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7',max:'M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7',rep:'M17 1l4 4-4 4M3 11V9a4 4 0 0 1 4-4h14M7 23l-4-4 4-4M21 13v2a4 4 0 0 1-4 4H3',clock:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20M12 6v6l4 2',moon:'M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z',cube:'M12 2l9 5v10l-9 5-9-5V7zM12 22V12M21 7l-9 5-9-5',stamp:'M5 21h14M6 17h12v-2a2 2 0 0 0-2-2h-2V9a3 3 0 1 0-4 0v4H8a2 2 0 0 0-2 2z',sun:'M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4'};
-const IC={wheel:'wheel',pomodoro:'timer',stitch:'join',qrgen:'qr',qrread:'scan',shorten:'link',photoprint:'print',compress:'min',resize:'max',convert:'rep',rotate:'rot',img2pdf:'file',pdfmerge:'layers',pdfsplit:'cut',pdfrotate:'rot',bgremove:'wand',pdf2jpg:'image',pdf2text:'type',scanner:'scan',ocr:'find',gifmaker:'play',gifbg:'wand',vid2gif:'film',frame:'frame',wordcount:'hash',case:'type',pdf3d:'cube',glbmark:'stamp',backdrop:'frame',flipbook:'layers'};
+const IC={stepmark:'stamp',wheel:'wheel',pomodoro:'timer',stitch:'join',qrgen:'qr',qrread:'scan',shorten:'link',photoprint:'print',compress:'min',resize:'max',convert:'rep',rotate:'rot',img2pdf:'file',pdfmerge:'layers',pdfsplit:'cut',pdfrotate:'rot',bgremove:'wand',pdf2jpg:'image',pdf2text:'type',scanner:'scan',ocr:'find',gifmaker:'play',gifbg:'wand',vid2gif:'film',frame:'frame',wordcount:'hash',case:'type',pdf3d:'cube',glbmark:'stamp',backdrop:'frame',flipbook:'layers'};
 function ico(k){const n=typeof k==='string'?k:(k.soon?'clock':IC[k.id]||'file');return`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${(P[n]||P.file).split('M').filter(Boolean).map(d=>`<path d="M${d}"/>`).join('')}</svg>`}
 
 const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -461,6 +461,7 @@ const TOOLS=[
 {id:'glbmark',n:'GLB Watermark',e:'🔏',c:'Image',d:'Add a visible label and a hidden copyright tag to a GLB 3D model.',wide:1,custom:glbmarkUI},
 {id:'wheel',n:'Random Picker / Wheel Spinner',e:'🎡',c:'Text',d:'Spin a wheel, pick random winners, or shuffle a list. Fair and private.',wide:1,custom:wheelUI},
 {id:'pomodoro',n:'Pomodoro Timer and Focus Stopwatch',e:'⏱',c:'Text',d:'Focus and break timer with a session log, plus a stopwatch with laps.',custom:pomoUI},
+{id:'stepmark',n:'STEP Watermark',e:'🏷',c:'Image',d:'Add a hidden copyright tag and an optional raised text label to a STEP (.step / .stp) 3D CAD file.',custom:stepmarkUI},
 {id:'wordcount',n:'Word Counter',e:'🔢',c:'Text',d:'Count words, characters, sentences.',text:1},
 {id:'case',n:'Case Converter',e:'🔤',c:'Text',d:'UPPER, lower, Title, Sentence.',text:2}
 ];
@@ -1164,6 +1165,44 @@ function pomoUI(B){
  g('sw-log').onclick=()=>{const m=Math.round(swMs()/6e4);if(m>0){poAdd(0,m);g('sw-log').textContent='Added '+m+' min';setTimeout(()=>{g('sw-log').textContent='Add to focus log'},1800)}else{g('sw-log').textContent='Under 1 minute';setTimeout(()=>{g('sw-log').textContent='Add to focus log'},1800)}render()};
  g('sw-cp').onclick=async()=>{const lf=x=>{const t=Math.floor(x/1000);return`${String(Math.floor(t/60)).padStart(2,'0')}:${String(t%60).padStart(2,'0')}.${String(Math.floor(x/10)%100).padStart(2,'0')}`};try{await navigator.clipboard.writeText(PO.sw.laps.map((L,i)=>`Lap ${i+1}\t${lf(L.split)}\t${lf(L.total)}`).join('\n'));g('sw-cp').textContent='Copied!'}catch(e){g('sw-cp').textContent='Copy failed'}setTimeout(()=>{g('sw-cp').textContent='Copy laps'},1500)};
  if(PO.run||PO.sw.run)poLoop();render()}
+
+function stepmarkUI(B){
+ const FACES=[['top','Top'],['bottom','Bottom'],['front','Front'],['back','Back'],['left','Left'],['right','Right']],POS=[['bl','Bottom left'],['br','Bottom right'],['tl','Top left'],['tr','Top right'],['c','Center']];
+ B.innerHTML=`<div class="drop" id="sm-drop" tabindex="0" role="button" aria-label="Choose a STEP file"><h3>Drop a STEP file here</h3><small>.step or .stp. It stays on your device.</small></div><div class="pp-st" id="sm-info" role="status"></div>
+<section class="pp-s"><h4><i>1</i>Copyright text</h4><label class="opt"><span>Owner or notice</span><input type="text" id="sm-o" maxlength="80" placeholder="© Your name 2026" autocomplete="off"></label></section>
+<section class="pp-s"><h4><i>2</i>Hidden watermark</h4><label class="pp-ck"><input type="checkbox" id="sm-h" checked><span>Save the notice inside the file</span></label><div class="pp-dim">It goes into the file header, a comment, and a named property on the product, with a unique ID. The shape is not changed. Most CAD programs keep it, but some drop it when they re-save the file.</div></section>
+<section class="pp-s"><h4><i>3</i>Visible label</h4><label class="pp-ck"><input type="checkbox" id="sm-v" checked><span>Add raised text on the model</span></label>
+<label class="opt"><span>Label text</span><input type="text" id="sm-l" maxlength="40" placeholder="Same as the notice" autocomplete="off"></label>
+<label class="opt"><span>Side</span><select id="sm-f">${FACES.map(f=>`<option value="${f[0]}">${f[1]}</option>`).join('')}</select></label>
+<label class="opt"><span>Position</span><select id="sm-p">${POS.map(f=>`<option value="${f[0]}">${f[1]}</option>`).join('')}</select></label>
+<label class="opt"><span>Text height</span><div class="pp-two"><input type="range" id="sm-s" min="3" max="30" value="8"><em id="sm-sv"></em></div></label>
+<div class="pp-dim" id="sm-lh">The text is built from small solid blocks, so it adds shapes to the model, sticking out from the chosen side. It uses letters A to Z, numbers, and a few symbols. The © sign becomes (C).</div></section>
+<div class="row"><button class="btn p" id="sm-go" disabled>Add watermark</button></div><div class="err" id="sm-err" role="alert"></div><div class="res" id="sm-res"></div>
+<div class="pp-st">Everything happens in your browser. Open the result in your CAD program to check it before you share it. Files from other CAD programs have not all been tested.</div>`;
+ const g=id=>B.querySelector('#sm-'+id);let text=null,file=null,info=null,hash='';
+ const upd=()=>{g('sv').textContent=g('s').value+'%';g('l').disabled=!g('v').checked;g('go').disabled=!text||(!g('h').checked&&!g('v').checked)};
+ async function load(f){if(!f)return;g('err').textContent='';g('res').replaceChildren();g('info').textContent='Reading…';text=null;upd();
+  try{await lib('stepwm.js');text=await f.text();file=f;info=STEPWM.inspect(text);
+   const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));hash=[...new Uint8Array(d)].slice(0,8).map(b=>b.toString(16).padStart(2,'0')).join('');
+   const bb=info.bbox,sz=bb?[0,1,2].map(i=>+(bb.max[i]-bb.min[i]).toFixed(2)).join(' × '):'unknown';
+   g('info').textContent=`${f.name} · ${mb(f.size)} · ${info.solids} solid${info.solids===1?'':'s'} · ${info.entities.toLocaleString()} entities · size ${sz} (model units)`;
+   g('drop').querySelector('h3').textContent=f.name;
+   if(!info.canLabel){g('v').checked=false;g('v').disabled=true;g('lh').textContent='A visible label cannot be added to this file, because no solid model was found in it. The hidden watermark can still be added.'}
+   else{g('v').disabled=false;g('lh').textContent='The text is built from small solid blocks, so it adds shapes to the model, sticking out from the chosen side. It uses letters A to Z, numbers, and a few symbols. The © sign becomes (C).'}
+  }catch(e){text=null;g('info').textContent='';g('err').textContent=e.friendly?e.message:'That file could not be read as a STEP file.'}
+  upd()}
+ const inp=document.createElement('input');inp.type='file';inp.accept='.step,.stp,.p21,.stpz';inp.onchange=()=>{load(inp.files[0]);inp.value=''};const dz=g('drop');dz.onclick=()=>inp.click();dz.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();inp.click()}};
+ ['dragover','dragenter'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.add('over')}));['dragleave','drop'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.remove('over')}));dz.addEventListener('drop',e=>load(e.dataTransfer.files[0]));
+ ['h','v','s'].forEach(k=>g(k).addEventListener('input',upd));
+ async function go(){const err=g('err'),res=g('res');err.textContent='';res.replaceChildren();const owner=g('o').value.trim();if(!owner){err.textContent='Type the copyright or owner text first.';return}
+  const b=g('go'),old=b.textContent;b.disabled=true;b.textContent='Working…';await tick();
+  try{const r=STEPWM.apply(text,{owner,hidden:g('h').checked,visible:g('v').checked,label:g('l').value.trim()||owner,face:g('f').value,pos:g('p').value,sizePct:+g('s').value,wmId:hash,date:new Date().toISOString().slice(0,10)});
+   const blob=new Blob([r.text],{type:'application/step'}),name=base(file.name)+'-watermarked.step',u=URL.createObjectURL(blob),d=document.createElement('div');d.className='r';d.style.flexDirection='column';d.style.alignItems='stretch';
+   d.innerHTML='<div class="bar"><span></span><div class="row"><a>Download</a></div></div>';d.querySelector('span').textContent=name+' · '+mb(blob.size);const a=d.querySelector('a');a.href=u;a.download=name;
+   const ul=document.createElement('ul');ul.style.cssText='margin:6px 0 0;padding-left:20px;font-size:14px';r.notes.concat(['Watermark ID: '+hash+' (a fingerprint of your original file).','Checked: every new item points to something that exists in the file.']).forEach(t=>{const li=document.createElement('li');li.textContent=t;ul.append(li)});d.append(ul);res.append(d)}
+  catch(e){err.textContent=e.friendly?e.message:'Could not add the watermark to this file.'}
+  b.textContent=old;upd()}
+ g('go').onclick=go;g('o').addEventListener('keydown',e=>{if(e.key==='Enter')go()});window.runCur=null;upd()}
 
 function textUI(t,B){window.runCur=null;
  B.innerHTML=`<textarea id="tx" placeholder="Type or paste text…"></textarea>`+(t.text===1?`<div class="cnt"><div><b id="c1">0</b><span>Words</span></div><div><b id="c2">0</b><span>Characters</span></div><div><b id="c3">0</b><span>Sentences</span></div><div><b id="c4">0</b><span>Min to read</span></div></div>`:`<div class="row"><button class="btn" data-c="u">UPPER</button><button class="btn" data-c="l">lower</button><button class="btn" data-c="t">Title Case</button><button class="btn" data-c="s">Sentence case</button><button class="btn" id="cp">Copy</button></div>`);
